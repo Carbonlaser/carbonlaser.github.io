@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>کاربن | برش و حکاکی لیزری</title>
+    <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="385 205 430 430" width="430" height="430"%3E%3Cg fill="none" stroke="%231E1F22" stroke-width="14"%3E%3Cpath d="M797.67,450.41 A200.0,200.0 0 1 1 797.67,389.59"/%3E%3Cpath d="M748.26,442.81 A150.0,150.0 0 1 1 748.26,397.19"/%3E%3Cpath d="M698.84,435.21 A100.0,100.0 0 1 1 698.84,404.79"/%3E%3C/g%3E%3Ccircle cx="600" cy="420" r="40" fill="%23F26B1D"/%3E%3C/svg%3E' />
+    <style>
+      /* Self-hosted fonts (Google Fonts is often blocked in Iran).
+         Poppins (latin) comes first in every stack; Persian falls through. */
+      @font-face {
+        font-family: "Poppins";
+        src: url("poppins-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+2000-206F;
+      }
+      @font-face {
+        font-family: "Poppins";
+        src: url("poppins-600.woff2") format("woff2");
+        font-weight: 500 600;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+2000-206F;
+      }
+      @font-face {
+        font-family: "Poppins";
+        src: url("poppins-700.woff2") format("woff2");
+        font-weight: 700 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+2000-206F;
+      }
+      @font-face {
+        font-family: "Markazi Text";
+        src: url("markazi-arabic.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("vazirmatn-arabic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+    </style>
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root {
+        --x-font-heading: "Poppins", "Markazi Text", "Vazirmatn", serif;
+        --x-font-body: "Poppins", "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+        --x-lh-heading: 1.4;
+        --sans: var(--x-font-body);
+        --lh: 1.85;
+        --size-meta: 14px;
+        --size-small: 15px;
+        --size-body: 16px;
+        --size-prose: 17px;
+      }
+      h1, h2, h3,
+      .hero h1, .x-brand h1, .head h2, .step h3, .cards h3, .aside h3,
+      .btn, .x-wa-float {
+        font-family: var(--x-font-heading);
+        font-weight: 700;
+        font-synthesis: none;
+        line-height: var(--x-lh-heading);
+        letter-spacing: 0;
+      }
+      /* Markazi Text runs small: headings and buttons about 15% larger. */
+      .hero h1, .x-brand h1 { font-size: calc(var(--size-display) * 1.15); line-height: 1.3; }
+      .head h2 { font-size: calc(var(--size-title) * 1.15); line-height: 1.35; }
+      .cards h3, .aside h3 { font-size: calc(var(--size-heading) * 1.15); }
+      /* How to Order: numbers and titles at card-title size, text at body size. */
+      #order .step__num { font: 700 var(--size-heading)/var(--x-lh-heading) var(--x-font-heading); }
+      #order .step h3 { font-size: var(--size-heading); margin-bottom: 0; }
+      #order .step p { font: var(--type-body); }
+      .btn, .x-wa-float { font-size: calc(var(--size-small) * 1.15); font-weight: 500; line-height: 1.5; }
+      b, strong, th, dt { font-weight: 600; }
+      .x-ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+      .x-en {
+        direction: ltr; unicode-bidi: isolate;
+        font-family: var(--x-font-body); font-size: var(--size-caption); font-weight: 600;
+        text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.5;
+        color: var(--text-secondary);
+      }
+      p.x-en { margin: 0; }
+      .head > .x-en { grid-column: 1 / -1; }
+      .hero .x-en { color: inherit; opacity: 0.8; }
+      .foot .x-en { display: inline-block; margin-inline-start: 12px; }
+      .x-brand__name { display: flex; flex-direction: column; gap: 2px; }
+      .x-brand__name .x-en { font-size: var(--size-small); letter-spacing: 0.3em; }
+      .x-brand { display: flex; align-items: center; gap: 14px; }
+      .x-brand { gap: 20px; flex-wrap: wrap; }
+      .x-brand h1 { margin: 0; }
+      /* Logo on the hero's physical left: end of the row in RTL; pinned bottom-left on wide screens. */
+      h1.x-brand { margin: 0; justify-content: flex-end; }
+      @media (min-width: 900px) {
+        .hero h1.x-brand {
+          position: absolute; left: clamp(24px, 4vw, 48px); bottom: clamp(28px, 3.4vw, 44px);
+        }
+      }
+      /* Full logo: the SVG's 1200 canvas cropped to the rings + wordmark (x 325–875, y 205–870). */
+      .x-logo {
+        --h: 160px;
+        position: relative; flex: none; overflow: hidden;
+        height: var(--h); width: calc(var(--h) * 550 / 665);
+      }
+      .x-logo img {
+        position: absolute; max-width: none;
+        width: calc(var(--h) * 1200 / 665); height: calc(var(--h) * 1200 / 665);
+        left: calc(var(--h) * -325 / 665); top: calc(var(--h) * -205 / 665);
+      }
+      @media (min-width: 600px) { .x-logo { --h: 180px; } }
+      /* Hero: logo video on top, copy and order card beneath it on the same charcoal. */
+      .hero.x-hero {
+        flex-direction: column; align-items: stretch; justify-content: flex-start;
+        min-height: 0; background: #1E1F22;
+      }
+      .hero.x-hero::after { content: none; }
+      .x-hero__media { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #1E1F22; }
+      @media (max-width: 599px) { .x-hero__media { aspect-ratio: 1 / 1; } }
+      .x-hero__poster, .x-hero__video {
+        position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+        object-fit: cover; object-position: center;
+      }
+      .hero.x-hero h1.hero__eyebrow {
+        font: var(--type-label); font-family: var(--x-font-body); line-height: 1.5; margin: 0;
+      }
+      .x-hero__body {
+        display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+        gap: 16px; padding-bottom: clamp(16px, 2.4vw, 24px);
+      }
+      .hero.x-hero .hero__copy { padding: clamp(20px, 3vw, 32px) clamp(24px, 4vw, 48px) 8px; flex: 1 1 320px; }
+      .x-hero__body > .callout { flex: 0 1 360px; margin: clamp(16px, 2.4vw, 24px) clamp(16px, 2.4vw, 24px) 0; }
+      @media (max-width: 899px) { .x-hero__body > .callout { flex-basis: 100%; max-width: none; margin: 0 12px; } }
+      :root { --x-accent: #F26B1D; }
+      .x-mark { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; }
+      .x-mark svg { width: 36px; height: 36px; flex: none; }
+      header.nav a.x-mark {
+        padding: 0 4px; justify-content: center; min-width: 36px; border-radius: var(--r-pill);
+        background: var(--fill-primary); color: var(--text-primary-on);
+        font: var(--type-label); font-weight: 600; min-height: 36px; flex: none;
+      }
+      header.nav a.x-mark span { color: var(--text-primary-on); background: var(--fill-primary); }
+      @media (max-width: 599px) { header.nav a.x-mark { min-height: var(--tap); min-width: var(--tap); } }
+      .foot .x-mark { color: var(--text-primary); }
+      .x-trust li::before { background: var(--x-accent) !important; }
+      .x-faq summary:focus-visible { outline-color: var(--x-accent); }
+      .x-trust {
+        list-style: none; margin: 0; padding: 0;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+      }
+      .x-trust li {
+        display: flex; align-items: center; gap: 10px;
+        padding: 14px 18px; border-radius: var(--r-m); background: var(--fill-tertiary);
+        font: var(--type-label); color: var(--text-primary);
+      }
+      .x-trust li::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none;
+        background: var(--fill-system-green);
+      }
+      .x-gallery {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0;
+      }
+      .x-gallery figure { margin: 0; }
+      .x-gallery img {
+        display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-l);
+        background: var(--fill-tertiary);
+      }
+      .x-gallery figcaption { font: var(--type-small); color: var(--text-secondary); padding: 10px 4px 0; }
+      .x-faq { border-top: 1px solid var(--stroke-secondary); }
+      .x-faq details { border-bottom: 1px solid var(--stroke-secondary); }
+      .x-faq summary {
+        list-style: none; cursor: pointer; min-height: var(--tap);
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 14px 4px; font: var(--type-body); font-weight: var(--weight-medium); color: var(--text-primary);
+      }
+      .x-faq summary::-webkit-details-marker { display: none; }
+      .x-faq summary::after {
+        content: "+"; flex: none; width: 28px; height: 28px; border-radius: var(--r-pill);
+        display: grid; place-items: center; background: var(--fill-tertiary); color: var(--text-secondary);
+        transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-faq details[open] summary::after { transform: rotate(45deg); }
+      .x-faq summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; border-radius: var(--r-s); }
+      .x-faq details p { margin: 0; padding: 0 4px 18px; font: var(--type-body); color: var(--text-secondary); max-width: 62ch; }
+      .x-wa-float { display: none; }
+      @media (max-width: 599px) {
+        .x-wa-float {
+          position: fixed; z-index: 50; bottom: 16px; inset-inline-end: 16px;
+          display: inline-flex; align-items: center; gap: 8px;
+          min-height: var(--tap); padding: 0 18px; border-radius: var(--r-pill);
+          background: var(--fill-primary); color: var(--text-primary-on);
+          font: var(--type-label); text-decoration: none; box-shadow: var(--hark-shadow);
+        }
+        .x-wa-float svg { width: 20px; height: 20px; fill: currentColor; }
+        .foot { padding-bottom: 80px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero x-hero">
+          <div class="x-hero__media">
+            <img class="x-hero__poster" src="carbon-hero-poster.jpg" alt="" />
+            <video class="x-hero__video" autoplay muted loop playsinline preload="auto" aria-label="لوگوی کاربن که با لیزر کشیده می‌شود: CARBON — Laser Cutting · Engraving">
+              <source src="carbon-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="x-hero__body">
+          <div class="hero__copy">
+            <p class="hero__eyebrow x-en" lang="en">Laser Cutting &amp; Engraving · CARBON</p>
+            <h1 class="hero__eyebrow">برش و حکاکی لیزری · کاربن</h1>
+            <p class="hero__sub">طرح دلخواه شما، روی چوب، پلکسی، چرم و مقوا — دقیق و تمیز، در شیراز</p>
+          </div>
+          <aside class="callout" aria-label="سفارش">
+            <p class="callout__head">سفارش</p>
+            <p class="callout__lead">
+              <strong>سفارش از طریق تماس یا پیام:</strong> <span class="x-ltr">۰۹۳۷۴۶۱۳۰۹۹</span>
+            </p>
+            <div class="links">
+              <a class="btn" href="tel:+989374613099">تماس بگیرید</a>
+              <a class="btn" href="https://wa.me/989374613099" target="_blank" rel="noopener">پیام در واتساپ</a>
+            </div>
+          </aside>
+          </div>
+        </section>
+
+        <ul class="x-trust" aria-label="چرا کاربن">
+          <li>طرح اختصاصی برای هر سفارش</li>
+          <li>برش دقیق و لبه تمیز</li>
+          <li>سفارش تکی و تعدادی</li>
+        </ul>
+
+        <section class="section" id="services" data-nav="خدمات">
+          <div class="head">
+            <p class="x-en" lang="en">Services</p>
+            <p class="head__eyebrow">چه می‌سازیم</p>
+            <h2>هر طرحی را روی جنس دلخواه‌تان می‌بُریم و حک می‌کنیم.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>تابلوهای چوبی</h3>
+              <p>تابلو اسم، متن، عکس یا طرح دلخواه روی چوب.</p>
+            </div>
+            <div>
+              <h3>جاکلیدی و آویز</h3>
+              <p>جاکلیدی با اسم، تاریخ یا لوگو؛ تکی یا تعدادی.</p>
+            </div>
+            <div>
+              <h3>حک اسم روی هدیه</h3>
+              <p>شخصی‌سازی هدیه برای تولد، سالگرد و مناسبت‌ها.</p>
+            </div>
+            <div>
+              <h3>برش پلکسی</h3>
+              <p>حروف، تابلو، استند و قطعات پلکسی با برش دقیق.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="fajr" data-nav="دهه فجر">
+          <div class="head">
+            <p class="x-en" lang="en">School ceremonies</p>
+            <p class="head__eyebrow">دهه فجر · ۱۲ تا ۲۲ بهمن ۱۴۰۵</p>
+            <h2>لوح تقدیر و مدال برای مراسم دهه فجر مدارس</h2>
+          </div>
+          <div class="prose">
+            <p>لوح تقدیر چوبی یا پلکسی و مدال با حکاکی نام دانش‌آموز، معلم یا مدرسه؛ برای جشن‌ها و مراسم تقدیر مدرسه‌ها. سفارش‌های تعدادی را زودتر هماهنگ کنید تا به‌موقع آماده شوند.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>لوح تقدیر چوبی</h3>
+              <p>با حک نام و متن.</p>
+            </div>
+            <div>
+              <h3>لوح پلکسی</h3>
+              <p>لوح تقدیر روی پلکسی.</p>
+            </div>
+            <div>
+              <h3>مدال چوبی یا پلکسی</h3>
+              <p>با نام یا لوگوی مدرسه.</p>
+            </div>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://wa.me/989374613099?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B1%D8%A7%D8%B3%D9%85%20%D8%AF%D9%87%D9%87%20%D9%81%D8%AC%D8%B1%20%D9%85%D8%AF%D8%B1%D8%B3%D9%87%20%D9%84%D9%88%D8%AD%20%D8%AA%D9%82%D8%AF%DB%8C%D8%B1%2F%D9%85%D8%AF%D8%A7%D9%84%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85" target="_blank" rel="noopener">سفارش در واتساپ</a>
+          </div>
+        </section>
+
+        <section class="section" id="gallery" data-nav="نمونه‌ها">
+          <div class="head">
+            <p class="x-en" lang="en">Gallery</p>
+            <h2>نمونه طرح‌ها</h2>
+          </div>
+          <div class="x-gallery">
+            <figure>
+              <img src="sample-plaque.jpg" alt="تابلو چوبی گرد با طرح ماندالای حکاکی‌شده" />
+              <figcaption>تابلو چوبی با طرح ماندالا</figcaption>
+            </figure>
+            <figure>
+              <img src="sample-keychains.jpg" alt="چند جاکلیدی چوبی حکاکی‌شده" loading="lazy" />
+              <figcaption>جاکلیدی‌های چوبی</figcaption>
+            </figure>
+            <figure>
+              <img src="sample-acrylic.jpg" alt="استند پلکسی و جعبه چوبی حکاکی‌شده" loading="lazy" />
+              <figcaption>استند پلکسی و جعبه چوبی حکاکی‌شده</figcaption>
+            </figure>
+          </div>
+          <p class="fineprint">تصاویر نمونه طرح هستند؛ طرح شما مطابق سفارش ساخته می‌شود.</p>
+        </section>
+
+        <section class="section" id="materials" data-nav="جنس‌ها">
+          <div class="head">
+            <p class="x-en" lang="en">Materials</p>
+            <h2>روی این جنس‌ها کار می‌کنیم.</h2>
+          </div>
+          <p>
+            <span class="pill">چوب و MDF</span>
+            <span class="pill">پلکسی</span>
+            <span class="pill">چرم</span>
+            <span class="pill">مقوا و کاغذ</span>
+          </p>
+          <p class="fineprint">روی فلز کار نمی‌شود.</p>
+        </section>
+
+        <section class="section" id="order" data-nav="سفارش">
+          <div class="head">
+            <p class="x-en" lang="en">How to Order</p>
+            <h2>سفارش در سه قدم.</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۱</p></div>
+              <div>
+                <h3>طرح، عکس یا ایده‌تان را بفرستید.</h3>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۲</p></div>
+              <div>
+                <h3>اندازه، جنس و تعداد را می‌گوییم و قیمت را اعلام می‌کنیم.</h3>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۳</p></div>
+              <div>
+                <h3>پس از تأیید، ساخته و تحویل داده می‌شود.</h3>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="faq" data-nav="سوالات">
+          <div class="head">
+            <p class="x-en" lang="en">FAQ</p>
+            <h2>سوالات متداول</h2>
+          </div>
+          <div class="x-faq">
+            <details>
+              <summary>قیمت‌ها چطور تعیین می‌شود؟</summary>
+              <p>قیمت به اندازه، جنس، پیچیدگی طرح و تعداد بستگی دارد. طرح یا ایده‌تان را بفرستید تا قیمت دقیق اعلام شود.</p>
+            </details>
+            <details>
+              <summary>چه فایلی باید بفرستم؟</summary>
+              <p>عکس، طرح دستی، لوگو یا حتی یک توضیح ساده کافی است. اگر فایل آماده ندارید، طرح برایتان آماده می‌شود.</p>
+            </details>
+            <details>
+              <summary>سفارش تکی هم قبول می‌کنید؟</summary>
+              <p>بله؛ هم سفارش تکی و هم سفارش تعدادی برای مراسم، هدیه‌های سازمانی و فروشگاه‌ها.</p>
+            </details>
+            <details>
+              <summary>روی چه جنس‌هایی کار می‌کنید؟</summary>
+              <p>چوب و MDF، پلکسی، چرم، مقوا و کاغذ. روی فلز کار نمی‌شود.</p>
+            </details>
+            <details>
+              <summary>سفارش چقدر طول می‌کشد؟</summary>
+              <p>بسته به تعداد و طرح متفاوت است و هنگام ثبت سفارش زمان تحویل اعلام می‌شود.</p>
+            </details>
+            <details>
+              <summary>تحویل چطور است؟</summary>
+              <p>در شیراز، تحویل هنگام سفارش هماهنگ می‌شود.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-nav="تماس">
+          <div class="head">
+            <p class="x-en" lang="en">Contact</p>
+            <h2>برای سفارش تماس بگیرید یا پیام بدهید.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>تلفن و پیام</h3>
+              <p><a class="link x-ltr" href="tel:+989374613099" dir="ltr" lang="en" style="font-family: var(--x-font-body)">0937 461 3099</a></p>
+            </div>
+            <div>
+              <h3>شهر</h3>
+              <p>شیراز</p>
+            </div>
+          </div>
+          <div class="links">
+            <a class="btn" href="tel:+989374613099">تماس بگیرید</a>
+            <a class="btn" href="https://wa.me/989374613099" target="_blank" rel="noopener">پیام در واتساپ</a>
+          </div>
+        </section>
+      </main>
+      <a class="x-wa-float" href="https://wa.me/989374613099" target="_blank" rel="noopener" aria-label="پیام در واتساپ"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg
+        ><span>پیام در واتساپ</span></a
+      >
+      <footer class="foot">
+        <p><span class="x-mark"><svg viewBox="385 205 430 430" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14"><path d="M797.67,450.41 A200.0,200.0 0 1 1 797.67,389.59"/><path d="M748.26,442.81 A150.0,150.0 0 1 1 748.26,397.19"/><path d="M698.84,435.21 A100.0,100.0 0 1 1 698.84,404.79"/></g><circle cx="600" cy="420" r="40" fill="#F26B1D"/></svg>© کاربن — شیراز</span> <span class="x-en" lang="en">© CARBON — Shiraz</span></p>
+        <nav aria-label="بازگشت به بخش‌ها" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
+          ><span class="hark-mark"></span><span>built by hark</span></a
+        >
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function (run) {
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+        else run();
+      })(function () {
+        var nav = document.querySelector("header.nav");
+        if (!nav || nav.querySelector(".x-mark")) return;
+        var a = document.createElement("a");
+        a.className = "x-mark";
+        a.href = "#top";
+        a.setAttribute("aria-label", "CARBON");
+        a.innerHTML = '<svg viewBox="385 205 430 430" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14"><path d="M797.67,450.41 A200.0,200.0 0 1 1 797.67,389.59"/><path d="M748.26,442.81 A150.0,150.0 0 1 1 748.26,397.19"/><path d="M698.84,435.21 A100.0,100.0 0 1 1 698.84,404.79"/></g><circle cx="600" cy="420" r="40" fill="#F26B1D"/></svg>';
+        nav.appendChild(a);
+      });
+    </script>
+  </body>
+</html>
