@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>وکتورساز لیزر — نسخه آزمایشی</title>
+    <link rel="stylesheet" href="hark.css" />
+    <style>
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("vazirmatn-arabic.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("vazirmatn-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212, U+00D7;
+      }
+      :root { --sans: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif; }
+      body { font: var(--type-body); }
+      input, button, select { font: inherit; color: inherit; }
+
+      .x-head { display: grid; gap: 6px; padding-top: 8px; }
+      .x-head h1 { font: var(--type-title); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .x-head p { color: var(--text-secondary); font: var(--type-small); max-width: 70ch; }
+
+      .x-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+      @media (min-width: 900px) {
+        .x-app { grid-template-columns: 360px minmax(0, 1fr); }
+        .x-view { grid-column: 2; grid-row: 1; position: sticky; top: 16px; }
+        .x-ctrl { grid-column: 1; grid-row: 1; }
+      }
+      .x-panel { display: grid; gap: 14px; padding: 16px; border-radius: var(--r-l); background: var(--fill-tertiary); min-width: 0; }
+      .x-view { display: grid; gap: 12px; min-width: 0; }
+
+      .x-drop {
+        position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+        min-height: 72px; padding: 14px 16px; border-radius: var(--r-l);
+        border: 1.5px dashed var(--stroke-primary); background: var(--fill-primary-on);
+        cursor: pointer; text-align: center; transition: background var(--dur-quick) ease;
+      }
+      .x-drop:hover, .x-drop.is-over { background: var(--fill-tertiary); }
+      .x-drop:focus-within { outline: 2px solid var(--fill-primary); outline-offset: 3px; }
+      .x-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .x-drop__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-body-strong); }
+      .x-drop__hint { font: var(--type-small); color: var(--text-secondary); }
+
+      .x-board {
+        position: relative; width: 100%; max-height: 68vh; aspect-ratio: 3 / 2;
+        background: #ffffff; border-radius: var(--r-m); border: 1px solid var(--stroke-primary);
+        overflow: hidden; margin: 0;
+      }
+      .x-board img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); max-width: none; object-fit: contain; }
+      .x-board .x-orig { opacity: 0.3; }
+      .x-board .x-tag {
+        position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2;
+        padding: 4px 10px; border-radius: var(--r-pill); background: #1d1d1fd9; color: #f5f5f7; font: var(--type-tag);
+      }
+      .x-busy { position: absolute; bottom: 10px; inset-inline-end: 10px; z-index: 2; padding: 4px 10px; border-radius: var(--r-pill); background: #ffffffe6; color: #1d1d1f; font: var(--type-tag); border: 1px solid #1d1d1f24; }
+      .x-busy[hidden], .x-board img[hidden] { display: none; }
+
+      .x-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+      .x-legend { display: flex; gap: 14px; font: var(--type-small); color: var(--text-secondary); }
+      .x-legend span { display: inline-flex; align-items: center; gap: 6px; }
+      .x-legend i { width: 18px; height: 0; border-top: 2px solid #ff0000; }
+      .x-legend i.x-k { height: 12px; border: 0; border-radius: 3px; background: var(--text-primary); width: 14px; }
+      .x-stats { font: var(--type-small); color: var(--text-primary); }
+      .x-warn { padding: 10px 12px; border-radius: var(--r-s); border: 1px solid var(--fill-system-orange); background: var(--stroke-system-orange); font: var(--type-label); }
+      .x-warn[hidden] { display: none; }
+
+      .x-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-dl button { min-height: 48px; padding: 0 18px; border-radius: var(--r-pill); font: var(--type-body-strong); cursor: pointer; border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); flex: 1 1 auto; }
+      .x-dl .x-primary { background: var(--fill-primary); color: var(--text-primary-on); border-color: transparent; }
+      .x-dl button:disabled { opacity: 0.4; cursor: not-allowed; }
+      .x-dl button:not(:disabled):hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+
+      .x-field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+      .x-field > legend, .x-label { font: var(--type-label); padding: 0; display: flex; justify-content: space-between; gap: 8px; width: 100%; }
+      .x-label output { font: var(--type-label); color: var(--text-secondary); }
+      .x-help { font: var(--type-caption); color: var(--text-secondary); }
+
+      .x-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-m); background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); }
+      .x-seg label { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: var(--tap); padding: 4px 6px; border-radius: var(--r-s); font: var(--type-label); cursor: pointer; color: var(--text-secondary); }
+      .x-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+      .x-seg label:has(input:checked) { background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-seg label:has(input:focus-visible) { outline: 2px solid var(--fill-primary); outline-offset: 2px; }
+
+      .x-num { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .x-num input { width: 120px; min-height: var(--tap); padding: 0 12px; border-radius: var(--r-s); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); font: var(--type-body-strong); text-align: center; direction: ltr; }
+      .x-num span { font: var(--type-small); color: var(--text-secondary); }
+
+      .x-check { display: flex; align-items: center; gap: 10px; min-height: var(--tap); font: var(--type-body); cursor: pointer; }
+      .x-check input { width: 22px; height: 22px; margin: 0; accent-color: var(--fill-primary); flex: none; }
+
+      input[type="range"] { width: 100%; height: var(--tap); margin: 0; accent-color: var(--fill-primary); cursor: pointer; }
+      input[type="range"]:disabled { opacity: 0.4; }
+
+      .x-more { border-top: 1px solid var(--stroke-primary); padding-top: 4px; }
+      .x-more summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); font: var(--type-label); cursor: pointer; list-style: none; }
+      .x-more summary::-webkit-details-marker { display: none; }
+      .x-more summary::after { content: "+"; font-size: 20px; color: var(--text-secondary); }
+      .x-more[open] summary::after { content: "−"; }
+      .x-more__body { display: grid; gap: 14px; padding-top: 6px; }
+      .x-err { color: var(--fill-system-red); font: var(--type-label); }
+      .x-err[hidden] { display: none; }
+    </style>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#141416" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <meta name="description" content="تبدیل رایگان عکس و لوگو به فایل DXF (برای RDWorks) و SVG آماده برش و حکاکی لیزر — بدون ارسال عکس به سرور" />
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-head">
+        <h1>وکتورساز لیزر <span class="chip">نسخه آزمایشی</span></h1>
+        <p>عکس را بده، فایل آماده برش و حکاکی بگیر — همه‌چیز روی گوشی خودت پردازش می‌شود و عکس جایی ارسال نمی‌شود.</p>
+      </header>
+
+      <main class="main">
+        <div class="x-app">
+          <section class="x-view" aria-label="پیش‌نمایش">
+            <label class="x-drop" id="drop">
+              <input type="file" id="file" accept="image/*" />
+              <span class="x-drop__btn">انتخاب عکس</span>
+              <span class="x-drop__hint" id="fileName">لوگو، طرح یا عکس · یا فایل را اینجا بکشید</span>
+            </label>
+            <p class="x-err" id="err" hidden>این فایل باز نشد. یک عکس JPG یا PNG امتحان کنید.</p>
+
+            <figure class="x-board" id="board">
+              <span class="x-tag" id="demoTag">نمونه — عکس خودتان را انتخاب کنید</span>
+              <img class="x-orig" id="orig" alt="عکس اصلی" hidden />
+              <img id="out" alt="پیش‌نمایش وکتور" hidden />
+              <span class="x-busy" id="busy">در حال پردازش…</span>
+            </figure>
+
+            <div class="x-row">
+              <div class="x-legend" aria-label="راهنمای رنگ">
+                <span><i></i>قرمز = برش</span>
+                <span><i class="x-k"></i>مشکی = حکاکی</span>
+              </div>
+              <label class="x-check"><input type="checkbox" id="showOrig" /> نمایش عکس اصلی</label>
+            </div>
+            <p class="x-stats" id="stats" aria-live="polite">—</p>
+            <p class="x-warn" id="warn" hidden>فایل سنگین است؛ ساده‌سازی را بیشتر کنید</p>
+
+            <div class="x-dl">
+              <button type="button" class="x-primary" id="dlDxf" disabled>دانلود DXF برای RDWorks</button>
+              <button type="button" id="dlSvg" disabled>دانلود SVG</button>
+            </div>
+            <p class="fineprint" id="dlNote">بعد از انتخاب عکس، دکمه‌های دانلود فعال می‌شوند.</p>
+          </section>
+
+          <section class="x-ctrl x-panel" aria-label="تنظیمات">
+            <fieldset class="x-field">
+              <legend>نوع کار</legend>
+              <div class="x-seg" role="radiogroup">
+                <label><input type="radio" name="mode" value="cut" checked />برش</label>
+                <label><input type="radio" name="mode" value="engrave" />حکاکی</label>
+                <label><input type="radio" name="mode" value="both" />حکاکی + برش دور</label>
+              </div>
+              <p class="x-help" id="modeHelp">هر خط دور طرح، یک خط برش قرمز می‌شود.</p>
+            </fieldset>
+
+            <div class="x-field">
+              <label class="x-label" for="width">عرض نهایی (میلی‌متر)</label>
+              <div class="x-num">
+                <input type="number" id="width" value="100" min="1" max="2000" step="1" inputmode="decimal" />
+                <span id="heightOut">ارتفاع: — میلی‌متر</span>
+              </div>
+              <p class="x-help">ارتفاع خودکار و به نسبت عکس حساب می‌شود.</p>
+            </div>
+
+            <div class="x-field">
+              <span class="x-label">آستانه سیاه/سفید <output id="thOut"></output></span>
+              <label class="x-check"><input type="checkbox" id="auto" checked /> خودکار</label>
+              <input type="range" id="th" min="0" max="255" step="1" value="128" disabled aria-label="آستانه سیاه/سفید" />
+              <p class="x-help">رنگ‌های تیره‌تر از این مقدار جزو طرح حساب می‌شوند.</p>
+            </div>
+
+            <div class="x-field">
+              <label class="x-check"><input type="checkbox" id="invert" /> معکوس کردن رنگ‌ها</label>
+              <p class="x-help">برای طرح روشن روی پس‌زمینه تیره.</p>
+            </div>
+
+            <div class="x-field">
+              <label class="x-label" for="speck">حذف ذرات ریز <output id="speckOut"></output></label>
+              <input type="range" id="speck" min="0" max="5" step="0.1" value="0.5" />
+              <p class="x-help">لکه‌های کوچک‌تر از این مساحت (میلی‌متر مربع) حذف می‌شوند.</p>
+            </div>
+
+            <div class="x-field">
+              <label class="x-label" for="smooth">نرمی خطوط <output id="smoothOut"></output></label>
+              <input type="range" id="smooth" min="0" max="3" step="1" value="2" />
+              <p class="x-help">عدد بیشتر، منحنی‌های نرم‌تر؛ گوشه‌های تیز حفظ می‌شوند.</p>
+            </div>
+
+            <details class="x-more">
+              <summary>تنظیمات بیشتر</summary>
+              <div class="x-more__body">
+                <div class="x-field">
+                  <label class="x-label" for="simplify">ساده‌سازی <output id="simplifyOut"></output></label>
+                  <input type="range" id="simplify" min="0.3" max="3" step="0.1" value="0.8" />
+                  <p class="x-help">عدد بیشتر، نقاط کمتر و فایل سبک‌تر؛ جزئیات کمتر.</p>
+                </div>
+                <div class="x-field">
+                  <label class="x-label" for="blur">کاهش نویز <output id="blurOut"></output></label>
+                  <input type="range" id="blur" min="0" max="3" step="1" value="0" />
+                  <p class="x-help">برای عکس‌های دانه‌دار یا اسکن‌شده؛ لبه‌ها کمی نرم می‌شوند.</p>
+                </div>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <div class="cards">
+          <div>
+            <h3>برای نتیجه بهتر</h3>
+            <ul>
+              <li>لوگو یا طرح با پس‌زمینه ساده و کنتراست بالا بهترین نتیجه را می‌دهد.</li>
+              <li>عکس چهره برای حکاکی سایه‌روشن مناسب این نسخه نیست.</li>
+              <li>در RDWorks هنگام Import واحد DXF را میلی‌متر بگذارید.</li>
+              <li>لایه قرمز را برش (Cut) و لایه مشکی را حکاکی (Scan) تنظیم کنید.</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <p>ساخته‌شده برای کارگاه‌های لیزر · کاربن، شیراز</p>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script src="laser-core.js"></script>
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var fa = function (n, d) { return Number(n).toLocaleString("fa-IR", { maximumFractionDigits: d || 0 }); };
+        var MODE_HELP = {
+          cut: "هر خط دور طرح، یک خط برش قرمز می‌شود.",
+          engrave: "سطوح تیره طرح به‌صورت پر و مشکی حکاکی می‌شوند.",
+          both: "طرح حکاکی می‌شود و دور بیرونی‌ترین شکل‌ها برش می‌خورد."
+        };
+
+        var img = null;          // { data, w, h }
+        var isDemo = true;
+        var baseName = "design";
+        var last = null, svgUrl = null, origUrl = null;
+        var timer = null;
+
+        function opts() {
+          var mode = document.querySelector('input[name="mode"]:checked').value;
+          return {
+            mode: mode,
+            widthMm: Math.max(1, parseFloat($("width").value) || 100),
+            threshold: $("auto").checked ? "auto" : parseInt($("th").value, 10),
+            invert: $("invert").checked,
+            minSpeckMm2: parseFloat($("speck").value),
+            smooth: parseInt($("smooth").value, 10),
+            simplify: parseFloat($("simplify").value),
+            blur: parseInt($("blur").value, 10)
+          };
+        }
+
+        function labels() {
+          var o = opts();
+          $("speckOut").textContent = fa(o.minSpeckMm2, 1) + " mm²";
+          $("smoothOut").textContent = fa(o.smooth);
+          $("simplifyOut").textContent = fa(o.simplify, 1);
+          $("blurOut").textContent = fa(o.blur);
+          $("modeHelp").textContent = MODE_HELP[o.mode];
+          $("th").disabled = $("auto").checked;
+          $("thOut").textContent = $("auto").checked
+            ? (last ? "خودکار: " + fa(last.stats.threshold) : "خودکار")
+            : fa($("th").value);
+          if (img) $("heightOut").textContent = "ارتفاع: " + fa(o.widthMm * img.h / img.w, 1) + " میلی‌متر";
+        }
+
+        function schedule() {
+          labels();
+          if (!img) return;
+          $("busy").hidden = false;
+          clearTimeout(timer);
+          timer = setTimeout(function () { setTimeout(run, 0); }, 250);
+        }
+
+        function run() {
+          if (!img) return;
+          var res;
+          try { res = LaserCore.process(img.data, img.w, img.h, opts()); }
+          catch (e) { $("busy").hidden = true; return; }
+          last = res;
+          var svg = LaserCore.toSVG(res);
+          if (svgUrl) URL.revokeObjectURL(svgUrl);
+          svgUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+          $("out").src = svgUrl;
+          $("out").hidden = false;
+          var s = res.stats;
+          $("stats").textContent = "اندازه: " + fa(s.widthMm, 1) + " × " + fa(s.heightMm, 1) +
+            " میلی‌متر · تعداد مسیر: " + fa(res.paths.length) + " · نقاط: " + fa(s.points);
+          $("warn").hidden = s.points <= 20000;
+          if ($("auto").checked) $("th").value = s.threshold;
+          $("busy").hidden = true;
+          $("dlDxf").disabled = $("dlSvg").disabled = isDemo;
+          $("dlNote").hidden = !isDemo;
+          labels();
+        }
+
+        function loadPixels(source, w, h) {
+          var k = Math.min(1, 1200 / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+          var c = document.createElement("canvas");
+          c.width = cw; c.height = ch;
+          var ctx = c.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(source, 0, 0, cw, ch);
+          img = { data: ctx.getImageData(0, 0, cw, ch).data, w: cw, h: ch };
+          $("board").style.aspectRatio = cw + " / " + ch;
+        }
+
+        function demo() {
+          var c = document.createElement("canvas");
+          c.width = 720; c.height = 420;
+          var x = c.getContext("2d");
+          x.fillStyle = "#fff"; x.fillRect(0, 0, 720, 420);
+          x.strokeStyle = "#000"; x.lineWidth = 34;
+          x.beginPath(); x.arc(565, 210, 115, 0, Math.PI * 2); x.stroke();
+          x.lineWidth = 30; x.strokeRect(50, 95, 230, 230);
+          x.fillStyle = "#000";
+          x.font = "700 120px Vazirmatn, sans-serif";
+          x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl";
+          x.fillText("لیزر", 165, 205);
+          loadPixels(c, 720, 420);
+          $("orig").src = c.toDataURL("image/png");
+          schedule();
+        }
+
+        function loadFile(file) {
+          if (!file || !/^image\//.test(file.type || "image/")) { $("err").hidden = false; return; }
+          $("err").hidden = true;
+          var url = URL.createObjectURL(file);
+          var im = new Image();
+          im.onload = function () {
+            try { loadPixels(im, im.naturalWidth, im.naturalHeight); }
+            catch (e) { $("err").hidden = false; URL.revokeObjectURL(url); return; }
+            if (origUrl) URL.revokeObjectURL(origUrl);
+            origUrl = url;
+            $("orig").src = url;
+            isDemo = false;
+            baseName = (file.name || "design").replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]+/g, "_") || "design";
+            $("fileName").textContent = file.name;
+            $("demoTag").hidden = true;
+            schedule();
+          };
+          im.onerror = function () { $("err").hidden = false; URL.revokeObjectURL(url); };
+          im.src = url;
+        }
+
+        function save(text, name, type) {
+          var u = URL.createObjectURL(new Blob([text], { type: type }));
+          var a = document.createElement("a");
+          a.href = u; a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+        }
+
+        $("dlDxf").addEventListener("click", function () {
+          if (last && !isDemo) save(LaserCore.toDXF(last), baseName + "-laser.dxf", "application/dxf");
+        });
+        $("dlSvg").addEventListener("click", function () {
+          if (last && !isDemo) save(LaserCore.toSVG(last), baseName + "-laser.svg", "image/svg+xml");
+        });
+
+        $("file").addEventListener("change", function (e) { loadFile(e.target.files[0]); e.target.value = ""; });
+        var drop = $("drop");
+        ["dragenter", "dragover"].forEach(function (t) {
+          drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("is-over"); });
+        });
+        ["dragleave", "drop"].forEach(function (t) {
+          drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("is-over"); });
+        });
+        drop.addEventListener("drop", function (e) {
+          var f = e.dataTransfer && e.dataTransfer.files[0];
+          if (f) loadFile(f);
+        });
+
+        $("auto").addEventListener("change", function () {
+          if (!$("auto").checked && last) $("th").value = last.stats.threshold;
+          schedule();
+        });
+        ["width", "th", "invert", "speck", "smooth", "simplify", "blur"].forEach(function (id) {
+          $(id).addEventListener("input", schedule);
+          $(id).addEventListener("change", schedule);
+        });
+        document.querySelectorAll('input[name="mode"]').forEach(function (r) { r.addEventListener("change", schedule); });
+        $("showOrig").addEventListener("change", function () { $("orig").hidden = !$("showOrig").checked; });
+
+        labels();
+        var started = false;
+        function start() { if (!started) { started = true; if (isDemo) demo(); } }
+        if (document.fonts && document.fonts.load) {
+          document.fonts.load('700 120px "Vazirmatn"', "لیزر").then(start, start);
+          setTimeout(start, 2500);
+        } else start();
+      })();
+    </script>
+  <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}</script>
+</body>
+</html>
