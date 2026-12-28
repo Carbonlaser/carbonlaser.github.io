@@ -215,6 +215,7 @@
             <div class="links">
               <a class="btn x-cta" href="https://wa.me/989374613099" target="_blank" rel="noopener">سفارش در واتساپ</a>
               <a class="btn" href="designs.html">مشاهده طرح‌ها</a>
+              <a class="btn" href="vector/">تبدیل عکس به فایل لیزر</a>
             </div>
           </aside>
           </div>
@@ -249,34 +250,6 @@
             <span class="pill">چرم</span>
             <span class="pill">مقوا و کاغذ</span>
             <span class="fineprint">روی فلز کار نمی‌کنیم.</span>
-          </div>
-        </section>
-
-        <section class="section" id="fajr" data-nav="دهه فجر">
-          <div class="head">
-            <p class="x-en" lang="en">School ceremonies</p>
-            <h2>لوح تقدیر و مدال برای مراسم دهه فجر مدارس</h2>
-            <p class="head__sub">دهه فجر · ۱۲ تا ۲۲ بهمن ۱۴۰۵</p>
-          </div>
-          <div class="prose">
-            <p>لوح تقدیر چوبی یا پلکسی و مدال با حکاکی نام دانش‌آموز، معلم یا مدرسه؛ برای جشن‌ها و مراسم تقدیر مدرسه‌ها. سفارش‌های تعدادی را زودتر هماهنگ کنید تا به‌موقع آماده شوند.</p>
-          </div>
-          <div class="cards">
-            <div>
-              <h3>لوح تقدیر چوبی</h3>
-              <p>با حک نام و متن.</p>
-            </div>
-            <div>
-              <h3>لوح پلکسی</h3>
-              <p>لوح تقدیر روی پلکسی.</p>
-            </div>
-            <div>
-              <h3>مدال چوبی یا پلکسی</h3>
-              <p>با نام یا لوگوی مدرسه.</p>
-            </div>
-          </div>
-          <div class="links">
-            <a class="btn" href="https://wa.me/989374613099?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B1%D8%A7%D8%B3%D9%85%20%D8%AF%D9%87%D9%87%20%D9%81%D8%AC%D8%B1%20%D9%85%D8%AF%D8%B1%D8%B3%D9%87%20%D9%84%D9%88%D8%AD%20%D8%AA%D9%82%D8%AF%DB%8C%D8%B1%2F%D9%85%D8%AF%D8%A7%D9%84%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85" target="_blank" rel="noopener">سفارش در واتساپ</a>
           </div>
         </section>
 
@@ -370,6 +343,12 @@
           d.href = "designs.html";
           d.textContent = "طرح‌ها";
           n.appendChild(d);
+          if (!n.querySelector('a[href="vector/"]')) {
+            var v = document.createElement("a");
+            v.href = "vector/";
+            v.textContent = "وکتورساز";
+            n.appendChild(v);
+          }
         });
         var nav = document.querySelector("header.nav");
         if (!nav || nav.querySelector(".x-mark")) return;
