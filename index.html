@@ -78,8 +78,10 @@
       .cards h3, .aside h3 { font-size: calc(var(--size-heading) * 1.15); }
       /* How to Order: numbers and titles at card-title size, text at body size. */
       #order .step__num { font: 700 var(--size-heading)/var(--x-lh-heading) var(--x-font-heading); }
-      #order .step h3 { font-size: var(--size-heading); margin-bottom: 0; }
-      #order .step p { font: var(--type-body); }
+      #order .step h3 { font-size: var(--size-heading); margin-bottom: 6px; }
+      #order .step p { font: var(--type-body); color: var(--text-secondary); max-width: 62ch; }
+      .cards > div { display: flex; flex-direction: column; }
+      .cards p { color: var(--text-secondary); }
       .btn, .x-wa-float { font-size: calc(var(--size-small) * 1.15); font-weight: 500; line-height: 1.5; }
       b, strong, th, dt { font-weight: 600; }
       .x-ltr {
@@ -97,30 +99,6 @@
       .head > .x-en { grid-column: 1 / -1; }
       .hero .x-en { color: inherit; opacity: 0.8; }
       .foot .x-en { display: inline-block; margin-inline-start: 12px; }
-      .x-brand__name { display: flex; flex-direction: column; gap: 2px; }
-      .x-brand__name .x-en { font-size: var(--size-small); letter-spacing: 0.3em; }
-      .x-brand { display: flex; align-items: center; gap: 14px; }
-      .x-brand { gap: 20px; flex-wrap: wrap; }
-      .x-brand h1 { margin: 0; }
-      /* Logo on the hero's physical left: end of the row in RTL; pinned bottom-left on wide screens. */
-      h1.x-brand { margin: 0; justify-content: flex-end; }
-      @media (min-width: 900px) {
-        .hero h1.x-brand {
-          position: absolute; left: clamp(24px, 4vw, 48px); bottom: clamp(28px, 3.4vw, 44px);
-        }
-      }
-      /* Full logo: the SVG's 1200 canvas cropped to the rings + wordmark (x 325–875, y 205–870). */
-      .x-logo {
-        --h: 160px;
-        position: relative; flex: none; overflow: hidden;
-        height: var(--h); width: calc(var(--h) * 550 / 665);
-      }
-      .x-logo img {
-        position: absolute; max-width: none;
-        width: calc(var(--h) * 1200 / 665); height: calc(var(--h) * 1200 / 665);
-        left: calc(var(--h) * -325 / 665); top: calc(var(--h) * -205 / 665);
-      }
-      @media (min-width: 600px) { .x-logo { --h: 180px; } }
       /* Hero: logo video on top, copy and order card beneath it on the same charcoal. */
       .hero.x-hero {
         flex-direction: column; align-items: stretch; justify-content: flex-start;
@@ -143,7 +121,27 @@
       .hero.x-hero .hero__copy { padding: clamp(20px, 3vw, 32px) clamp(24px, 4vw, 48px) 8px; flex: 1 1 320px; }
       .x-hero__body > .callout { flex: 0 1 360px; margin: clamp(16px, 2.4vw, 24px) clamp(16px, 2.4vw, 24px) 0; }
       @media (max-width: 899px) { .x-hero__body > .callout { flex-basis: 100%; max-width: none; margin: 0 12px; } }
-      :root { --x-accent: #F26B1D; }
+      .hero.x-hero .hero__sub { margin-top: 10px; }
+      .hero.x-hero .hero__meta { margin-top: 12px; }
+      .x-hero__body > .callout .links { margin-top: 14px; }
+      /* Brand palette: charcoal, cream, and orange for accents and the main CTA only. */
+      :root {
+        --x-accent: #F26B1D;
+        --x-charcoal: #1E1F22;
+        --x-cream: #F6F3EE;
+        --text-primary: light-dark(var(--x-charcoal), var(--x-cream));
+        --text-primary-on: light-dark(var(--x-cream), var(--x-charcoal));
+        --fill-primary: light-dark(var(--x-charcoal), var(--x-cream));
+        --fill-primary-on: light-dark(var(--x-cream), var(--x-charcoal));
+        --fill-tertiary: light-dark(#ECE7DF, #2A2B2F);
+      }
+      .btn { border-radius: var(--r-s); }
+      .btn.x-cta { background: var(--x-accent); color: var(--x-charcoal); border-color: var(--x-accent); }
+      .btn.x-cta[target="_blank"]::after { color: var(--x-charcoal); }
+      .btn.x-cta:hover { box-shadow: inset 0 0 0 100px rgb(30 31 34 / 0.08); }
+      .btn:focus-visible, .link:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+      .head > .x-en { display: flex; align-items: center; gap: 10px; justify-self: start; }
+      .head > .x-en::before { content: ""; width: 20px; height: 2px; border-radius: 2px; background: var(--x-accent); }
       .x-mark { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; }
       .x-mark svg { width: 36px; height: 36px; flex: none; }
       header.nav a.x-mark {
@@ -154,27 +152,14 @@
       header.nav a.x-mark span { color: var(--text-primary-on); background: var(--fill-primary); }
       @media (max-width: 599px) { header.nav a.x-mark { min-height: var(--tap); min-width: var(--tap); } }
       .foot .x-mark { color: var(--text-primary); }
-      .x-trust li::before { background: var(--x-accent) !important; }
-      .x-faq summary:focus-visible { outline-color: var(--x-accent); }
-      .x-trust {
-        list-style: none; margin: 0; padding: 0;
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
-      }
-      .x-trust li {
-        display: flex; align-items: center; gap: 10px;
-        padding: 14px 18px; border-radius: var(--r-m); background: var(--fill-tertiary);
-        font: var(--type-label); color: var(--text-primary);
-      }
-      .x-trust li::before {
-        content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none;
-        background: var(--fill-system-green);
-      }
+      .x-materials { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .x-materials .fineprint { margin-inline-start: 8px; }
       .x-gallery {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin: 0;
       }
       .x-gallery figure { margin: 0; }
       .x-gallery img {
-        display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-l);
+        display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-m);
         background: var(--fill-tertiary);
       }
       .x-gallery figcaption { font: var(--type-small); color: var(--text-secondary); padding: 10px 4px 0; }
@@ -194,29 +179,16 @@
       .x-cat__text { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
       .x-cat__name { font: var(--type-label); font-family: var(--x-font-body); font-weight: 600; }
       .x-cat__count { font: var(--type-caption); color: var(--text-secondary); }
-      .x-faq { border-top: 1px solid var(--stroke-secondary); }
-      .x-faq details { border-bottom: 1px solid var(--stroke-secondary); }
-      .x-faq summary {
-        list-style: none; cursor: pointer; min-height: var(--tap);
-        display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        padding: 14px 4px; font: var(--type-body); font-weight: var(--weight-medium); color: var(--text-primary);
-      }
-      .x-faq summary::-webkit-details-marker { display: none; }
-      .x-faq summary::after {
-        content: "+"; flex: none; width: 28px; height: 28px; border-radius: var(--r-pill);
-        display: grid; place-items: center; background: var(--fill-tertiary); color: var(--text-secondary);
-        transition: transform var(--dur-quick) var(--ease-out);
-      }
-      .x-faq details[open] summary::after { transform: rotate(45deg); }
-      .x-faq summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; border-radius: var(--r-s); }
-      .x-faq details p { margin: 0; padding: 0 4px 18px; font: var(--type-body); color: var(--text-secondary); max-width: 62ch; }
+      .x-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+      .x-contact__phone { font: var(--type-heading); font-family: var(--x-font-body); }
+      .foot .x-call { margin-inline-start: 12px; }
       .x-wa-float { display: none; }
       @media (max-width: 599px) {
         .x-wa-float {
           position: fixed; z-index: 50; bottom: 16px; inset-inline-end: 16px;
           display: inline-flex; align-items: center; gap: 8px;
           min-height: var(--tap); padding: 0 18px; border-radius: var(--r-pill);
-          background: var(--fill-primary); color: var(--text-primary-on);
+          background: var(--x-accent); color: var(--x-charcoal);
           font: var(--type-label); text-decoration: none; box-shadow: var(--hark-shadow);
         }
         .x-wa-float svg { width: 20px; height: 20px; fill: currentColor; }
@@ -239,31 +211,25 @@
           <div class="hero__copy">
             <p class="hero__eyebrow x-en" lang="en">Laser Cutting &amp; Engraving · CARBON</p>
             <h1 class="hero__eyebrow">برش و حکاکی لیزری · کاربن</h1>
-            <p class="hero__sub">طرح دلخواه شما، روی چوب، پلکسی، چرم و مقوا — دقیق و تمیز، در شیراز</p>
+            <p class="hero__sub">طرح دلخواه شما روی چوب، پلکسی، چرم و مقوا؛ دقیق و تمیز، در شیراز.</p>
+            <p class="hero__meta">طرح اختصاصی · لبه تمیز · سفارش تکی و تعدادی</p>
           </div>
           <aside class="callout" aria-label="سفارش">
             <p class="callout__head">سفارش</p>
             <p class="callout__lead">
-              <strong>سفارش از طریق تماس یا پیام:</strong> <span class="x-ltr">۰۹۳۷۴۶۱۳۰۹۹</span>
+              <strong>طرح یا ایده‌تان را بفرستید.</strong> قیمت و زمان تحویل را همان‌جا اعلام می‌کنیم.
             </p>
             <div class="links">
-              <a class="btn" href="tel:+989374613099">تماس بگیرید</a>
-              <a class="btn" href="https://wa.me/989374613099" target="_blank" rel="noopener">پیام در واتساپ</a>
+              <a class="btn x-cta" href="https://wa.me/989374613099" target="_blank" rel="noopener">سفارش در واتساپ</a>
+              <a class="btn" href="designs.html">مشاهده طرح‌ها</a>
             </div>
           </aside>
           </div>
         </section>
 
-        <ul class="x-trust" aria-label="چرا کاربن">
-          <li>طرح اختصاصی برای هر سفارش</li>
-          <li>برش دقیق و لبه تمیز</li>
-          <li>سفارش تکی و تعدادی</li>
-        </ul>
-
         <section class="section" id="services" data-nav="خدمات">
           <div class="head">
             <p class="x-en" lang="en">Services</p>
-            <p class="head__eyebrow">چه می‌سازیم</p>
             <h2>هر طرحی را روی جنس دلخواه‌تان می‌بُریم و حک می‌کنیم.</h2>
           </div>
           <div class="cards">
@@ -284,13 +250,20 @@
               <p>حروف، تابلو، استند و قطعات پلکسی با برش دقیق.</p>
             </div>
           </div>
+          <div class="x-materials" aria-label="جنس‌ها">
+            <span class="pill">چوب و MDF</span>
+            <span class="pill">پلکسی</span>
+            <span class="pill">چرم</span>
+            <span class="pill">مقوا و کاغذ</span>
+            <span class="fineprint">روی فلز کار نمی‌کنیم.</span>
+          </div>
         </section>
 
         <section class="section" id="fajr" data-nav="دهه فجر">
           <div class="head">
             <p class="x-en" lang="en">School ceremonies</p>
-            <p class="head__eyebrow">دهه فجر · ۱۲ تا ۲۲ بهمن ۱۴۰۵</p>
             <h2>لوح تقدیر و مدال برای مراسم دهه فجر مدارس</h2>
+            <p class="head__sub">دهه فجر · ۱۲ تا ۲۲ بهمن ۱۴۰۵</p>
           </div>
           <div class="prose">
             <p>لوح تقدیر چوبی یا پلکسی و مدال با حکاکی نام دانش‌آموز، معلم یا مدرسه؛ برای جشن‌ها و مراسم تقدیر مدرسه‌ها. سفارش‌های تعدادی را زودتر هماهنگ کنید تا به‌موقع آماده شوند.</p>
@@ -314,74 +287,11 @@
           </div>
         </section>
 
-        <section class="section" id="gallery" data-nav="نمونه‌ها">
-          <div class="head">
-            <p class="x-en" lang="en">Gallery</p>
-            <h2>نمونه کارها</h2>
-          </div>
-          <div class="x-gallery">
-            <figure>
-              <img src="sample-plaque.jpg" alt="تابلو چوبی گرد با طرح ماندالای حکاکی‌شده" />
-              <figcaption>تابلو چوبی با طرح ماندالا</figcaption>
-            </figure>
-            <figure>
-              <img src="sample-keychains.jpg" alt="چند جاکلیدی چوبی حکاکی‌شده" loading="lazy" />
-              <figcaption>جاکلیدی‌های چوبی</figcaption>
-            </figure>
-            <figure>
-              <img src="sample-acrylic.jpg" alt="استند پلکسی و جعبه چوبی حکاکی‌شده" loading="lazy" />
-              <figcaption>استند پلکسی و جعبه چوبی حکاکی‌شده</figcaption>
-            </figure>
-          </div>
-          <p class="fineprint">تصاویر نمونه طرح هستند؛ طرح شما مطابق سفارش ساخته می‌شود.</p>
-        </section>
-
-        <section class="section" id="materials" data-nav="جنس‌ها">
-          <div class="head">
-            <p class="x-en" lang="en">Materials</p>
-            <h2>روی این جنس‌ها کار می‌کنیم.</h2>
-          </div>
-          <p>
-            <span class="pill">چوب و MDF</span>
-            <span class="pill">پلکسی</span>
-            <span class="pill">چرم</span>
-            <span class="pill">مقوا و کاغذ</span>
-          </p>
-          <p class="fineprint">روی فلز کار نمی‌شود.</p>
-        </section>
-
-        <section class="section" id="order" data-nav="سفارش">
-          <div class="head">
-            <p class="x-en" lang="en">How to Order</p>
-            <h2>سفارش در سه قدم.</h2>
-          </div>
-          <div class="steps">
-            <article class="step">
-              <div class="step__intro"><p class="step__num">۱</p></div>
-              <div>
-                <h3>طرح، عکس یا ایده‌تان را بفرستید.</h3>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step__intro"><p class="step__num">۲</p></div>
-              <div>
-                <h3>اندازه، جنس و تعداد را می‌گوییم و قیمت را اعلام می‌کنیم.</h3>
-              </div>
-            </article>
-            <article class="step">
-              <div class="step__intro"><p class="step__num">۳</p></div>
-              <div>
-                <h3>پس از تأیید، ساخته و تحویل داده می‌شود.</h3>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="designs" data-nav="طرح‌ها">
+        <section class="section" id="designs">
           <div class="head">
             <p class="x-en" lang="en">Designs</p>
             <h2>نمونه طرح‌ها</h2>
-            <p class="head__sub">بیش از ۴٬۵۰۰ طرح نمونه برای سفارش</p>
+            <p class="head__sub">بیش از ۴٬۵۰۰ طرح آماده برای سفارش</p>
           </div>
           <div class="x-cats">
             <a class="x-cat" href="designs.html#decor">
@@ -408,57 +318,68 @@
           <div class="links"><a class="btn" href="designs.html">مشاهده همه طرح‌ها</a></div>
         </section>
 
-        <section class="section" id="faq" data-nav="سوالات">
+        <section class="section" id="gallery" data-nav="نمونه کارها">
           <div class="head">
-            <p class="x-en" lang="en">FAQ</p>
-            <h2>سوالات متداول</h2>
+            <p class="x-en" lang="en">Gallery</p>
+            <h2>نمونه کارها</h2>
+            <p class="head__sub">تصاویر نمونه‌اند؛ هر کار مطابق سفارش شما ساخته می‌شود.</p>
           </div>
-          <div class="x-faq">
-            <details>
-              <summary>قیمت‌ها چطور تعیین می‌شود؟</summary>
-              <p>قیمت به اندازه، جنس، پیچیدگی طرح و تعداد بستگی دارد. طرح یا ایده‌تان را بفرستید تا قیمت دقیق اعلام شود.</p>
-            </details>
-            <details>
-              <summary>چه فایلی باید بفرستم؟</summary>
-              <p>عکس، طرح دستی، لوگو یا حتی یک توضیح ساده کافی است. اگر فایل آماده ندارید، طرح برایتان آماده می‌شود.</p>
-            </details>
-            <details>
-              <summary>سفارش تکی هم قبول می‌کنید؟</summary>
-              <p>بله؛ هم سفارش تکی و هم سفارش تعدادی برای مراسم، هدیه‌های سازمانی و فروشگاه‌ها.</p>
-            </details>
-            <details>
-              <summary>روی چه جنس‌هایی کار می‌کنید؟</summary>
-              <p>چوب و MDF، پلکسی، چرم، مقوا و کاغذ. روی فلز کار نمی‌شود.</p>
-            </details>
-            <details>
-              <summary>سفارش چقدر طول می‌کشد؟</summary>
-              <p>بسته به تعداد و طرح متفاوت است و هنگام ثبت سفارش زمان تحویل اعلام می‌شود.</p>
-            </details>
-            <details>
-              <summary>تحویل چطور است؟</summary>
-              <p>در شیراز، تحویل هنگام سفارش هماهنگ می‌شود.</p>
-            </details>
+          <div class="x-gallery">
+            <figure>
+              <img src="sample-plaque.jpg" alt="تابلو چوبی گرد با طرح ماندالای حکاکی‌شده" />
+              <figcaption>تابلو چوبی با طرح ماندالا</figcaption>
+            </figure>
+            <figure>
+              <img src="sample-keychains.jpg" alt="چند جاکلیدی چوبی حکاکی‌شده" loading="lazy" />
+              <figcaption>جاکلیدی‌های چوبی</figcaption>
+            </figure>
+            <figure>
+              <img src="sample-acrylic.jpg" alt="استند پلکسی و جعبه چوبی حکاکی‌شده" loading="lazy" />
+              <figcaption>استند پلکسی و جعبه چوبی حکاکی‌شده</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="order" data-nav="سفارش">
+          <div class="head">
+            <p class="x-en" lang="en">How to Order</p>
+            <h2>سفارش در سه قدم</h2>
+            <p class="head__sub">سفارش تکی و تعدادی؛ برای هدیه، مراسم، سازمان‌ها و فروشگاه‌ها.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۱</p></div>
+              <div>
+                <h3>طرح، عکس یا ایده‌تان را بفرستید.</h3>
+                <p>عکس، طرح دستی، لوگو یا یک توضیح ساده کافی است. فایل آماده ندارید؟ طرح را برایتان آماده می‌کنیم.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۲</p></div>
+              <div>
+                <h3>اندازه، جنس و تعداد را می‌گوییم و قیمت را اعلام می‌کنیم.</h3>
+                <p>قیمت به اندازه، جنس، پیچیدگی طرح و تعداد بستگی دارد. زمان تحویل هم همین‌جا اعلام می‌شود.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۳</p></div>
+              <div>
+                <h3>پس از تأیید، ساخته و تحویل داده می‌شود.</h3>
+                <p>تحویل در شیراز، هنگام سفارش هماهنگ می‌شود.</p>
+              </div>
+            </article>
           </div>
         </section>
 
         <section class="section" id="contact" data-nav="تماس">
           <div class="head">
             <p class="x-en" lang="en">Contact</p>
-            <h2>برای سفارش تماس بگیرید یا پیام بدهید.</h2>
+            <h2>برای سفارش پیام بدهید.</h2>
+            <p class="head__sub">کاربن، شیراز</p>
           </div>
-          <div class="cards">
-            <div>
-              <h3>تلفن و پیام</h3>
-              <p><a class="link x-ltr" href="tel:+989374613099" dir="ltr" lang="en" style="font-family: var(--x-font-body)">0937 461 3099</a></p>
-            </div>
-            <div>
-              <h3>شهر</h3>
-              <p>شیراز</p>
-            </div>
-          </div>
-          <div class="links">
-            <a class="btn" href="tel:+989374613099">تماس بگیرید</a>
-            <a class="btn" href="https://wa.me/989374613099" target="_blank" rel="noopener">پیام در واتساپ</a>
+          <div class="x-contact">
+            <span class="x-contact__phone x-ltr" dir="ltr" lang="en">0937 461 3099</span>
+            <a class="btn x-cta" href="https://wa.me/989374613099" target="_blank" rel="noopener">سفارش در واتساپ</a>
           </div>
         </section>
       </main>
@@ -467,7 +388,7 @@
         ><span>پیام در واتساپ</span></a
       >
       <footer class="foot">
-        <p><span class="x-mark"><svg viewBox="385 205 430 430" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14"><path d="M797.67,450.41 A200.0,200.0 0 1 1 797.67,389.59"/><path d="M748.26,442.81 A150.0,150.0 0 1 1 748.26,397.19"/><path d="M698.84,435.21 A100.0,100.0 0 1 1 698.84,404.79"/></g><circle cx="600" cy="420" r="40" fill="#F26B1D"/></svg>© کاربن — شیراز</span> <span class="x-en" lang="en">© CARBON — Shiraz</span></p>
+        <p><span class="x-mark"><svg viewBox="385 205 430 430" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14"><path d="M797.67,450.41 A200.0,200.0 0 1 1 797.67,389.59"/><path d="M748.26,442.81 A150.0,150.0 0 1 1 748.26,397.19"/><path d="M698.84,435.21 A100.0,100.0 0 1 1 698.84,404.79"/></g><circle cx="600" cy="420" r="40" fill="#F26B1D"/></svg>© کاربن — شیراز</span> <span class="x-en" lang="en">© CARBON — Shiraz</span> <a class="link x-call" href="tel:+989374613099">تماس: <span class="x-ltr" dir="ltr">0937 461 3099</span></a></p>
         <nav aria-label="بازگشت به بخش‌ها" data-auto></nav>
         <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
           ><span class="hark-mark"></span><span>built by hark</span></a
@@ -488,6 +409,14 @@
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
         else run();
       })(function () {
+        /* «طرح‌ها» links to the full catalogue page, after the section links. */
+        document.querySelectorAll("header.nav .seg, .foot nav[data-auto]").forEach(function (n) {
+          if (n.querySelector('a[href="designs.html"]')) return;
+          var d = document.createElement("a");
+          d.href = "designs.html";
+          d.textContent = "طرح‌ها";
+          n.appendChild(d);
+        });
         var nav = document.querySelector("header.nav");
         if (!nav || nav.querySelector(".x-mark")) return;
         var a = document.createElement("a");

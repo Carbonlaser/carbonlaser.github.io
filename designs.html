@@ -23,14 +23,30 @@
 
       .x-top {
         display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        padding-block: 8px; border-bottom: 1px solid var(--stroke-secondary);
+        padding-block: 12px; border-bottom: 1px solid var(--stroke-secondary);
       }
       .x-logo {
-        display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap);
-        font: var(--type-heading); font-weight: var(--weight-bold); text-decoration: none; color: var(--text-primary);
+        display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap);
+        text-decoration: none; color: var(--text-primary);
       }
-      .x-logo::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--x-orange); }
-      .x-back { display: inline-flex; align-items: center; min-height: var(--tap); font: var(--type-label); }
+      .x-logo::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--x-orange); }
+      .x-logo__text { display: grid; line-height: 1.2; }
+      .x-logo__name { font: var(--type-heading); font-weight: var(--weight-bold); }
+      .x-logo__sub { font: var(--type-caption); color: var(--text-secondary); }
+      .x-nav { display: flex; align-items: center; gap: 16px; }
+      .x-back {
+        display: inline-flex; align-items: center; min-height: var(--tap);
+        font: var(--type-label); color: var(--text-secondary); text-decoration: none;
+      }
+      .x-back:hover { color: var(--text-primary); }
+      .x-wa {
+        display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
+        border-radius: var(--r-pill); background: var(--x-orange); color: var(--x-charcoal);
+        font: var(--type-small); font-weight: var(--weight-medium); text-decoration: none; white-space: nowrap;
+      }
+      .x-wa:hover { box-shadow: inset 0 0 0 100px rgb(30 31 34 / 0.08); }
+      @media (pointer: coarse), (max-width: 599px) { .x-wa { min-height: var(--tap); } }
+      @media (max-width: 420px) { .x-logo__sub { display: none; } .x-nav { gap: 10px; } }
 
       .x-intro { display: grid; gap: 8px; padding-block: 24px 8px; }
       .x-intro h1 { font: var(--type-display); }
@@ -46,21 +62,29 @@
       .x-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 2px; }
       .x-row::-webkit-scrollbar { display: none; }
       .x-row:empty { display: none; }
+      #tabs {
+        align-self: start; justify-self: start; max-width: 100%; gap: 4px; padding: 4px;
+        border-radius: var(--r-pill); background: var(--fill-tertiary);
+      }
       .x-tab, .x-sub {
         flex: none; display: inline-flex; align-items: center; gap: 6px;
-        min-height: var(--tap); padding: 0 16px; border-radius: var(--r-pill);
-        border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-primary);
-        font: var(--type-label); white-space: nowrap; cursor: pointer; text-decoration: none;
-        transition: background var(--dur-quick) ease;
+        border-radius: var(--r-pill); white-space: nowrap; cursor: pointer; text-decoration: none;
+        transition: background var(--dur-quick) ease, color var(--dur-quick) ease;
       }
-      .x-sub { min-height: 36px; padding: 0 12px; font: var(--type-tag); background: var(--fill-tertiary); border-color: transparent; color: var(--text-secondary); }
-      .x-tab:hover, .x-sub:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
-      .x-tab small, .x-sub small { color: var(--text-secondary); font-weight: var(--weight-regular); }
-      .x-tab[aria-selected="true"] { background: var(--x-orange); border-color: var(--x-orange); color: var(--x-charcoal); }
-      .x-tab[aria-selected="true"] small { color: var(--x-charcoal); }
-      .x-sub[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); }
-      .x-sub[aria-pressed="true"] small { color: var(--text-secondary-on); }
-      @media (pointer: coarse), (max-width: 599px) { .x-sub { min-height: var(--tap); } }
+      .x-tab {
+        min-height: 40px; padding: 0 16px; border: 0; background: transparent;
+        color: var(--text-secondary); font: var(--type-label); font-weight: var(--weight-medium);
+      }
+      .x-tab:hover { color: var(--text-primary); }
+      .x-tab[aria-selected="true"] { background: var(--x-orange); color: var(--x-charcoal); box-shadow: 0 1px 2px rgb(30 31 34 / 0.12); }
+      .x-sub {
+        min-height: 30px; padding: 0 10px; font: var(--type-caption);
+        border: 1px solid var(--stroke-secondary); background: transparent; color: var(--text-secondary);
+      }
+      .x-sub:hover { color: var(--text-primary); border-color: var(--stroke-primary); }
+      .x-tab small, .x-sub small { opacity: 0.7; font-weight: var(--weight-regular); }
+      .x-sub[aria-pressed="true"] { background: var(--fill-primary); border-color: var(--fill-primary); color: var(--text-primary-on); }
+      @media (pointer: coarse), (max-width: 599px) { .x-tab, .x-sub { min-height: var(--tap); } }
 
       .x-grid {
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
@@ -69,45 +93,70 @@
       @media (min-width: 600px) { .x-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
       @media (min-width: 900px) { .x-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; } }
       .x-tile {
-        display: grid; gap: 8px; width: 100%; padding: 0; border: 0; background: none;
+        display: grid; gap: 0; width: 100%; height: 100%; padding: 8px; overflow: hidden;
+        border: 1px solid var(--stroke-secondary); border-radius: var(--r-m);
+        background: var(--fill-primary-on); box-shadow: 0 1px 2px rgb(30 31 34 / 0.05);
         color: var(--text-primary); text-align: start; cursor: pointer; font: inherit;
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), border-color var(--dur-quick) ease;
       }
       .x-thumb, .x-big {
-        aspect-ratio: 1; width: 100%; border-radius: var(--r-m);
-        background-color: var(--fill-tertiary); background-repeat: no-repeat; background-size: 600% 400%;
-        transition: transform var(--dur-quick) var(--ease-out);
+        aspect-ratio: 1; width: 100%; border-radius: var(--r-s);
+        background-color: light-dark(#fff, var(--fill-tertiary)); background-repeat: no-repeat; background-size: 600% 400%;
       }
-      .x-tile:hover .x-thumb { transform: scale(1.02); }
-      .x-name { font: var(--type-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; text-align: right; }
-      .x-more { display: flex; justify-content: center; padding-block: 24px 8px; }
-      .x-more .btn { min-height: var(--tap); padding-inline: 24px; font: var(--type-label); border-radius: var(--r-pill); cursor: pointer; }
-      .x-count { text-align: center; color: var(--text-secondary); font: var(--type-caption); }
+      @media (hover: hover) and (pointer: fine) {
+        .x-tile:hover { transform: translateY(-2px); border-color: var(--stroke-primary); box-shadow: 0 8px 20px rgb(30 31 34 / 0.08); }
+      }
+      .x-tile:focus-visible { outline: 2px solid var(--x-orange); outline-offset: 2px; }
+      .x-name {
+        padding: 8px 4px 2px; font: var(--type-caption); color: var(--text-secondary);
+        line-height: 1.35; min-height: calc(2 * 1.35em + 10px); overflow-wrap: anywhere;
+        direction: ltr; text-align: right;
+      }
+      .x-more { display: flex; justify-content: center; padding-block: 32px 8px; }
+      .x-more .btn {
+        min-height: var(--tap); padding-inline: 28px; font: var(--type-label); border-radius: var(--r-pill); cursor: pointer;
+        background: transparent; color: var(--text-primary); border: 1px solid var(--stroke-primary);
+      }
+      .x-more .btn:hover { border-color: var(--x-orange); color: var(--text-primary); }
+      .x-count { margin-top: 16px; color: var(--text-secondary); font: var(--type-caption); }
 
       .x-dialog {
-        width: min(520px, calc(100% - 2 * var(--gutter))); padding: 16px; border: 1px solid var(--stroke-primary);
+        position: fixed; inset: 0; margin: auto;
+        width: min(560px, calc(100% - 2 * var(--gutter))); max-height: calc(100dvh - 32px); overflow: auto;
+        padding: 16px; border: 1px solid var(--stroke-secondary);
         border-radius: var(--r-l); background: var(--fill-primary-on); color: var(--text-primary); box-shadow: var(--hark-shadow);
       }
-      .x-dialog::backdrop { background: rgb(30 31 34 / 0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-      .x-dialog__body { display: grid; gap: 14px; }
-      .x-big { border-radius: var(--r-m); }
-      .x-dialog h2 { font: var(--type-heading); direction: ltr; text-align: right; }
-      .x-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-      .x-order, .x-close {
-        display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px;
-        border-radius: var(--r-pill); font: var(--type-body-strong); text-decoration: none; cursor: pointer;
+      .x-dialog::backdrop { background: rgb(20 21 23 / 0.78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+      .x-dialog__body { position: relative; display: grid; gap: 14px; }
+      .x-big { border-radius: var(--r-m); border: 1px solid var(--stroke-secondary); }
+      .x-dialog h2 { font: var(--type-label); font-weight: var(--weight-medium); direction: ltr; text-align: right; padding-inline: 4px; }
+      .x-order {
+        display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0 20px;
+        border-radius: var(--r-pill); font: var(--type-label); font-weight: var(--weight-bold); text-decoration: none; cursor: pointer;
+        background: var(--x-orange); color: var(--x-charcoal); border: 0;
       }
-      .x-order { flex: 1; background: var(--x-orange); color: var(--x-charcoal); border: 0; }
       .x-order:hover { box-shadow: inset 0 0 0 100px rgb(30 31 34 / 0.08); }
-      .x-close { background: transparent; color: var(--text-primary); border: 1px solid var(--stroke-primary); }
+      .x-close {
+        position: absolute; top: 8px; inset-inline-end: 8px; z-index: 1;
+        display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0;
+        border-radius: 50%; border: 1px solid var(--stroke-secondary); cursor: pointer;
+        background: var(--fill-primary-on); color: var(--text-primary); box-shadow: 0 2px 6px rgb(30 31 34 / 0.12);
+      }
       .x-close:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-close svg { width: 18px; height: 18px; }
       .x-tel { direction: ltr; unicode-bidi: isolate; }
     </style>
   </head>
   <body>
     <div class="page" id="top">
       <header class="x-top">
-        <a class="x-logo" href="index.html">کربن</a>
-        <a class="link x-back" href="index.html">بازگشت به صفحه اصلی</a>
+        <a class="x-logo" href="index.html" aria-label="کربن، صفحه اصلی">
+          <span class="x-logo__text"><span class="x-logo__name">کربن</span><span class="x-logo__sub">برش و حکاکی لیزری</span></span>
+        </a>
+        <nav class="x-nav" aria-label="اصلی">
+          <a class="x-back" href="index.html">صفحه اصلی</a>
+          <a class="x-wa" href="https://wa.me/989374613099" target="_blank" rel="noopener">سفارش در واتساپ</a>
+        </nav>
       </header>
       <main class="main">
         <div class="x-intro">
@@ -118,24 +167,23 @@
           <div class="x-row" id="tabs" role="tablist" aria-label="دسته‌ها"></div>
           <div class="x-row" id="subs" aria-label="زیردسته‌ها"></div>
         </div>
-        <ul class="x-grid" id="grid" aria-live="polite"></ul>
         <p class="x-count" id="count"></p>
+        <ul class="x-grid" id="grid" aria-live="polite"></ul>
         <div class="x-more" id="more-wrap"><button type="button" class="btn" id="more">نمایش بیشتر</button></div>
       </main>
       <footer class="foot">
-        <p><strong>کربن</strong> — برش و حکاکی لیزری</p>
-        <p>تماس و سفارش: <a class="link x-tel" href="tel:+989374613099">0937 461 3099</a></p>
+        <p><strong>کربن</strong> — برش و حکاکی لیزری · تماس: <a class="link x-tel" href="tel:+989374613099">0937 461 3099</a></p>
       </footer>
     </div>
 
     <dialog class="x-dialog" id="lightbox" aria-labelledby="lb-title">
       <div class="x-dialog__body">
+        <button type="button" class="x-close" id="lb-close" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
         <div class="x-big" id="lb-img" role="img"></div>
         <h2 id="lb-title"></h2>
-        <div class="x-actions">
-          <a class="x-order" id="lb-order" href="#" target="_blank" rel="noopener">سفارش این طرح</a>
-          <button type="button" class="x-close" id="lb-close">بستن</button>
-        </div>
+        <a class="x-order" id="lb-order" href="#" target="_blank" rel="noopener">سفارش این طرح در واتساپ</a>
       </div>
     </dialog>
 
