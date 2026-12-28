@@ -163,22 +163,8 @@
         background: var(--fill-tertiary);
       }
       .x-gallery figcaption { font: var(--type-small); color: var(--text-secondary); padding: 10px 4px 0; }
-      .x-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 20px; }
-      @media (min-width: 700px) { .x-cats { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
-      .x-cat {
-        display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--text-primary);
-        border: 1px solid var(--stroke-secondary); border-radius: var(--r-m); background: var(--fill-primary-on);
-        transition: border-color var(--dur-quick) var(--ease-out);
-      }
-      @media (hover: hover) { .x-cat:hover { border-color: var(--stroke-primary); } }
-      .x-cat:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
-      .x-cat__art {
-        display: block; aspect-ratio: 1 / 1; background-color: var(--fill-tertiary);
-        background-repeat: no-repeat; background-size: 600% 400%; background-position: 0% 0%;
-      }
-      .x-cat__text { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
-      .x-cat__name { font: var(--type-label); font-family: var(--x-font-body); font-weight: 600; }
-      .x-cat__count { font: var(--type-caption); color: var(--text-secondary); }
+      /* Keep headings clear of the sticky nav when jumping to a section. */
+      main .section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
       .x-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
       .x-contact__phone { font: var(--type-heading); font-family: var(--x-font-body); }
       .foot .x-call { margin-inline-start: 12px; }
@@ -287,37 +273,6 @@
           </div>
         </section>
 
-        <section class="section" id="designs">
-          <div class="head">
-            <p class="x-en" lang="en">Designs</p>
-            <h2>نمونه طرح‌ها</h2>
-            <p class="head__sub">بیش از ۴٬۵۰۰ طرح آماده برای سفارش</p>
-          </div>
-          <div class="x-cats">
-            <a class="x-cat" href="designs.html#decor">
-              <span class="x-cat__art" data-cover="sprites/decor-00.jpg" aria-hidden="true"></span>
-              <span class="x-cat__text"><span class="x-cat__name">دکور و ساعت</span><span class="x-cat__count">۱٬۴۲۶ طرح</span></span>
-            </a>
-            <a class="x-cat" href="designs.html#wall">
-              <span class="x-cat__art" data-cover="sprites/wall-00.jpg" aria-hidden="true"></span>
-              <span class="x-cat__text"><span class="x-cat__name">تابلو دیواری</span><span class="x-cat__count">۷۷۱ طرح</span></span>
-            </a>
-            <a class="x-cat" href="designs.html#jewelry">
-              <span class="x-cat__art" data-cover="sprites/jewelry-00.jpg" aria-hidden="true"></span>
-              <span class="x-cat__text"><span class="x-cat__name">جواهرات</span><span class="x-cat__count">۲۴۰ طرح</span></span>
-            </a>
-            <a class="x-cat" href="designs.html#office">
-              <span class="x-cat__art" data-cover="sprites/office-00.jpg" aria-hidden="true"></span>
-              <span class="x-cat__text"><span class="x-cat__name">اداری</span><span class="x-cat__count">۶۷۹ طرح</span></span>
-            </a>
-            <a class="x-cat" href="designs.html#boxes">
-              <span class="x-cat__art" data-cover="sprites/box-00.jpg" aria-hidden="true"></span>
-              <span class="x-cat__text"><span class="x-cat__name">جعبه</span><span class="x-cat__count">۱٬۳۹۶ طرح</span></span>
-            </a>
-          </div>
-          <div class="links"><a class="btn" href="designs.html">مشاهده همه طرح‌ها</a></div>
-        </section>
-
         <section class="section" id="gallery" data-nav="نمونه کارها">
           <div class="head">
             <p class="x-en" lang="en">Gallery</p>
@@ -388,7 +343,7 @@
         ><span>پیام در واتساپ</span></a
       >
       <footer class="foot">
-        <p><span class="x-mark"><svg viewBox="385 205 430 430" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14"><path d="M797.67,450.41 A200.0,200.0 0 1 1 797.67,389.59"/><path d="M748.26,442.81 A150.0,150.0 0 1 1 748.26,397.19"/><path d="M698.84,435.21 A100.0,100.0 0 1 1 698.84,404.79"/></g><circle cx="600" cy="420" r="40" fill="#F26B1D"/></svg>© کاربن — شیراز</span> <span class="x-en" lang="en">© CARBON — Shiraz</span> <a class="link x-call" href="tel:+989374613099">تماس: <span class="x-ltr" dir="ltr">0937 461 3099</span></a></p>
+        <p><span class="x-mark"><svg viewBox="385 205 430 430" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14"><path d="M797.67,450.41 A200.0,200.0 0 1 1 797.67,389.59"/><path d="M748.26,442.81 A150.0,150.0 0 1 1 748.26,397.19"/><path d="M698.84,435.21 A100.0,100.0 0 1 1 698.84,404.79"/></g><circle cx="600" cy="420" r="40" fill="#F26B1D"/></svg>© کربن — شیراز</span> <a class="link x-call" href="tel:+989374613099">تماس: <span class="x-ltr" dir="ltr">0937 461 3099</span></a></p>
         <nav aria-label="بازگشت به بخش‌ها" data-auto></nav>
         <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
           ><span class="hark-mark"></span><span>built by hark</span></a
@@ -396,14 +351,6 @@
       </footer>
     </div>
     <script src="hark.js"></script>
-    <script>
-      /* Sprite covers live only on GitHub Pages; load them there and nowhere else. */
-      if (/\.github\.io$/.test(location.hostname)) {
-        document.querySelectorAll(".x-cat__art[data-cover]").forEach(function (el) {
-          el.style.backgroundImage = 'url("' + el.getAttribute("data-cover") + '")';
-        });
-      }
-    </script>
     <script>
       (function (run) {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
