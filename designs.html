@@ -145,7 +145,32 @@
       .x-close:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
       .x-close svg { width: 18px; height: 18px; }
       .x-tel { direction: ltr; unicode-bidi: isolate; }
-    </style>
+          /* ===== CARBON SEARCH: styles (copy with the CARBON SEARCH markup and script) ===== */
+      .x-search { position: relative; display: flex; align-items: center; max-width: 560px; }
+      .x-search__input {
+        width: 100%; min-height: var(--tap); padding: 0 16px; padding-inline-end: 48px;
+        border: 1px solid var(--stroke-secondary); border-radius: var(--r-pill);
+        background: var(--fill-primary-on); color: var(--text-primary);
+        font: var(--type-body); font-family: var(--sans); direction: rtl; text-align: right;
+        transition: border-color var(--dur-quick) ease;
+      }
+      .x-search__input::placeholder { color: var(--text-secondary); opacity: 1; }
+      .x-search__input:hover { border-color: var(--stroke-primary); }
+      .x-search__input:focus { outline: none; border-color: var(--x-orange); box-shadow: 0 0 0 2px rgb(242 107 29 / 0.25); }
+      .x-search__input::-webkit-search-cancel-button, .x-search__input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+      .x-search__clear {
+        position: absolute; inset-inline-end: 4px; top: 50%; transform: translateY(-50%);
+        display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+        border: 0; border-radius: 50%; background: var(--fill-tertiary); color: var(--text-primary); cursor: pointer;
+      }
+      .x-search__clear:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-search__clear:focus-visible { outline: 2px solid var(--x-orange); outline-offset: 2px; }
+      .x-search__clear svg { width: 16px; height: 16px; }
+      .x-search__clear[hidden] { display: none; }
+      .x-bar.x-searching #subs { display: none; }
+      .x-bar.x-searching .x-tab[aria-selected="true"] { background: transparent; color: var(--text-secondary); box-shadow: none; }
+      /* ===== end CARBON SEARCH styles ===== */
+</style>
   </head>
   <body>
     <div class="page" id="top">
@@ -164,6 +189,14 @@
           <p>طرح‌های نمونه برای سفارش؛ روی هر طرح بزنید و از واتساپ سفارش دهید.</p>
         </div>
         <div class="x-bar">
+          <!-- CARBON SEARCH: markup -->
+          <div class="x-search" role="search">
+            <input type="search" class="x-search__input" id="x-search" placeholder="جستجوی طرح… (مثلاً ساعت جغد)" aria-label="جستجوی طرح" autocomplete="off" enterkeyhint="search" dir="rtl" />
+            <button type="button" class="x-search__clear" id="x-search-clear" aria-label="پاک کردن جستجو" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <!-- end CARBON SEARCH markup -->
           <div class="x-row" id="tabs" role="tablist" aria-label="دسته‌ها"></div>
           <div class="x-row" id="subs" aria-label="زیردسته‌ها"></div>
         </div>
@@ -334,5 +367,191 @@
         dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
       })();
     </script>
-  </body>
+      <script>
+      /* ===== CARBON SEARCH: script (needs #x-search, #x-search-clear, #gallery-data, #grid, #count, #more, #lightbox, #x-sprites) ===== */
+      (function () {
+        var input = document.getElementById("x-search");
+        var clearBtn = document.getElementById("x-search-clear");
+        var dataEl = document.getElementById("gallery-data");
+        if (!input || !dataEl) return;
+        var data = JSON.parse(dataEl.textContent);
+        var STEP = 24;
+        var bar = document.querySelector(".x-bar");
+        var grid = document.getElementById("grid");
+        var countEl = document.getElementById("count");
+        var moreWrap = document.getElementById("more-wrap");
+        var moreBtn = document.getElementById("more");
+        var tabsEl = document.getElementById("tabs");
+        var subsEl = document.getElementById("subs");
+        var fa = function (n) { return Number(n).toLocaleString("fa-IR"); };
+
+        // Same title cleanup as the gallery, so search matches what is shown.
+        var tidy = function (t) {
+          t = String(t == null ? "" : t).trim();
+          if (!/[a-z]/i.test(t)) return t;
+          var re = /\s*(free vector|free download|(dxf|svg|cdr|pdf|ai|eps)( file)?|file|template)\s*$/i;
+          var prev;
+          do { prev = t; t = t.replace(re, ""); } while (t !== prev && t);
+          return t || prev;
+        };
+        // Normalize: case, Arabic ي/ى/ك to Persian ی/ک, no ZWNJ or other zero-width marks, no diacritics, digits to Latin, collapsed spaces.
+        var norm = function (s) {
+          return String(s == null ? "" : s)
+            .toLowerCase()
+            .replace(/[\u064A\u0649]/g, "\u06CC")
+            .replace(/\u0643/g, "\u06A9")
+            .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u0640]/g, "")
+            .replace(/[\u064B-\u065F\u0670]/g, "")
+            .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+            .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+            .replace(/\s+/g, " ")
+            .trim();
+        };
+
+        // Sprite lookup, mirroring the gallery's.
+        var spriteList = Array.prototype.map.call(document.querySelectorAll("#x-sprites img"), function (im) { return im.src; });
+        var spriteNames = [];
+        [["box", 59], ["decor", 60], ["jewelry", 10], ["office", 29], ["wall", 33]].forEach(function (g) {
+          for (var n = 0; n < g[1]; n++) spriteNames.push(g[0] + "-" + (n < 10 ? "0" : "") + n);
+        });
+        var spriteUrl = function (s) {
+          var i = spriteNames.indexOf(String(s).replace(/^sprites\//, "").replace(/\.\w+$/, ""));
+          return (i < 0 || !spriteList[i]) ? String(s) : spriteList[i];
+        };
+        var bg = function (node, it) {
+          var col = it.p % 6, row = Math.floor(it.p / 6);
+          var u = spriteUrl(it.s);
+          if (u) node.style.backgroundImage = 'url("' + u + '")';
+          node.style.backgroundPosition = col * 20 + "% " + row * 33.333 + "%";
+        };
+        function el(tag, cls, text) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text != null) e.textContent = text;
+          return e;
+        }
+
+        // Index every design across all tabs once.
+        var index = [];
+        data.tabs.forEach(function (t) {
+          t.items.forEach(function (it) {
+            var title = tidy(it.t);
+            index.push({ it: it, title: title, key: norm(title) });
+          });
+        });
+
+        // Lightbox, same dialog as the gallery.
+        var dlg = document.getElementById("lightbox");
+        var lbImg = document.getElementById("lb-img");
+        var lbTitle = document.getElementById("lb-title");
+        var lbOrder = document.getElementById("lb-order");
+        function open(it, title) {
+          bg(lbImg, it);
+          lbImg.setAttribute("aria-label", title);
+          lbTitle.textContent = title;
+          lbOrder.href = "https://wa.me/989374613099?text=" + encodeURIComponent("سلام، این طرح را می‌خواهم: " + title);
+          if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+        }
+
+        var active = false, results = [], shown = STEP, stash = null, timer = 0;
+
+        function saveTabView() {
+          var frag = document.createDocumentFragment();
+          while (grid.firstChild) frag.appendChild(grid.firstChild);
+          stash = { frag: frag, count: countEl.textContent, moreHidden: moreWrap.hidden };
+        }
+        function ownsGrid() {
+          var f = grid.firstElementChild;
+          return !f || f.hasAttribute("data-x-search");
+        }
+        function restoreTabView() {
+          if (stash && ownsGrid()) {
+            grid.innerHTML = "";
+            grid.appendChild(stash.frag);
+            countEl.textContent = stash.count;
+            moreWrap.hidden = stash.moreHidden;
+          }
+          stash = null;
+        }
+
+        function draw() {
+          grid.innerHTML = "";
+          var slice = results.slice(0, shown);
+          slice.forEach(function (r) {
+            var li = el("li");
+            li.setAttribute("data-x-search", "");
+            var b = el("button", "x-tile");
+            b.type = "button";
+            b.setAttribute("aria-label", r.title);
+            var th = el("span", "x-thumb");
+            bg(th, r.it);
+            b.appendChild(th);
+            var nm = el("span", "x-name", r.title);
+            nm.title = r.title;
+            b.appendChild(nm);
+            b.addEventListener("click", function () { open(r.it, r.title); });
+            li.appendChild(b);
+            grid.appendChild(li);
+          });
+          countEl.textContent = results.length ? fa(results.length) + " طرح پیدا شد" : "طرحی پیدا نشد";
+          moreWrap.hidden = slice.length >= results.length;
+        }
+
+        function run() {
+          var q = norm(input.value);
+          clearBtn.hidden = !input.value;
+          if (!q) { stop(); return; }
+          var words = q.split(" ");
+          if (!active) { saveTabView(); active = true; bar.classList.add("x-searching"); }
+          results = index.filter(function (r) {
+            for (var i = 0; i < words.length; i++) if (r.key.indexOf(words[i]) < 0) return false;
+            return true;
+          });
+          shown = STEP;
+          draw();
+        }
+        function stop() {
+          clearTimeout(timer);
+          if (!active) return;
+          active = false; results = [];
+          bar.classList.remove("x-searching");
+          restoreTabView();
+        }
+        function clearSearch() {
+          input.value = "";
+          clearBtn.hidden = true;
+          stop();
+        }
+
+        input.addEventListener("input", function () {
+          clearBtn.hidden = !input.value;
+          clearTimeout(timer);
+          timer = setTimeout(run, 200);
+        });
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { clearTimeout(timer); run(); }
+          else if (e.key === "Escape" && input.value) { e.preventDefault(); clearSearch(); }
+        });
+        clearBtn.addEventListener("click", function () { clearSearch(); input.focus(); });
+
+        // While searching, "نمایش بیشتر" pages the results instead of the tab.
+        document.addEventListener("click", function (e) {
+          if (!active || !moreBtn || !e.target.closest || !e.target.closest("#more")) return;
+          e.stopImmediatePropagation();
+          var first = shown;
+          shown += STEP;
+          draw();
+          var next = grid.children[first];
+          if (next) { var b = next.querySelector("button"); if (b) b.focus({ preventScroll: true }); }
+        }, true);
+
+        // Picking a tab or chip ends the search and hands back to the gallery.
+        [tabsEl, subsEl].forEach(function (row) {
+          if (row) row.addEventListener("click", function () { if (active) clearSearch(); }, true);
+        });
+        window.addEventListener("hashchange", function () { if (active) clearSearch(); });
+      })();
+      /* ===== end CARBON SEARCH script ===== */
+    </script>
+</body>
 </html>
