@@ -7,26 +7,46 @@
     <link rel="stylesheet" href="hark.css" />
     <style>
       @font-face {
-        font-family: "Vazirmatn";
-        src: url("vazirmatn-arabic.woff2") format("woff2");
-        font-weight: 100 900;
+        font-family: "B Yekan";
+        src: url("BYekan.woff") format("woff");
+        font-weight: 400;
         font-display: swap;
-        unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
       }
       @font-face {
-        font-family: "Vazirmatn";
-        src: url("vazirmatn-latin.woff2") format("woff2");
-        font-weight: 100 900;
+        font-family: "B Titr";
+        src: url("BTitr.woff") format("woff");
+        font-weight: 700;
         font-display: swap;
-        unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212, U+00D7;
       }
-      :root { --sans: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif; }
-      body { font: var(--type-body); }
+      :root {
+        --sans: "B Yekan", Tahoma, sans-serif;
+        --x-titr: "B Titr", Tahoma, sans-serif;
+        --x-charcoal: #1E1F22;
+        --x-cream: #F6F3EE;
+        --x-accent: #F26B1D;
+        --text-primary: light-dark(#1E1F22, #F6F3EE);
+        --text-secondary: light-dark(#5C5A56, #B8B4AC);
+        --fill-primary: light-dark(#1E1F22, #F6F3EE);
+        --text-primary-on: light-dark(#F6F3EE, #1E1F22);
+        --fill-primary-on: light-dark(#F6F3EE, #1E1F22);
+        --fill-tertiary: light-dark(#EDE8E0, #2A2B2F);
+        --stroke-primary: light-dark(#1E1F2229, #F6F3EE29);
+        --stroke-secondary: light-dark(#1E1F2214, #F6F3EE14);
+        --hover-wash: light-dark(#F26B1D14, #F26B1D1F);
+      }
+      body { font: var(--type-body); background: var(--fill-primary-on); color: var(--text-primary); }
       input, button, select { font: inherit; color: inherit; }
+      .page h1, .page h2, .page h3 { font-family: var(--x-titr); font-weight: 700; }
+      :focus-visible { outline-color: var(--x-accent); }
+      a.link:hover { color: var(--x-accent); }
 
-      .x-head { display: grid; gap: 6px; padding-top: 8px; }
-      .x-head h1 { font: var(--type-title); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-      .x-head p { color: var(--text-secondary); font: var(--type-small); max-width: 70ch; }
+      .x-banner { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 16px 20px 22px; border-radius: var(--r-l); background: var(--x-charcoal); color: var(--x-cream); margin-top: 8px; }
+      .x-media { display: grid; width: 100%; }
+      .x-media > * { grid-area: 1 / 1; display: block; width: 100%; height: auto; max-height: 220px; object-fit: contain; }
+      @media (min-width: 700px) { .x-media > * { max-height: 280px; } }
+      .x-head h1 { font: var(--weight-bold) var(--size-title)/var(--lh) var(--x-titr); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; color: var(--x-cream); }
+      .x-head p { color: #D9D4CA; font: var(--type-small); max-width: 70ch; }
+      .x-beta { display: inline-flex; align-items: center; padding: 3px 12px; border-radius: var(--r-pill); background: var(--x-accent); color: var(--x-charcoal); font: var(--type-tag); font-family: var(--sans); }
 
       .x-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
       @media (min-width: 900px) {
@@ -43,8 +63,8 @@
         border: 1.5px dashed var(--stroke-primary); background: var(--fill-primary-on);
         cursor: pointer; text-align: center; transition: background var(--dur-quick) ease;
       }
-      .x-drop:hover, .x-drop.is-over { background: var(--fill-tertiary); }
-      .x-drop:focus-within { outline: 2px solid var(--fill-primary); outline-offset: 3px; }
+      .x-drop:hover, .x-drop.is-over { background: var(--fill-tertiary); border-color: var(--x-accent); }
+      .x-drop:focus-within { outline: 2px solid var(--x-accent); outline-offset: 3px; }
       .x-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
       .x-drop__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-body-strong); }
       .x-drop__hint { font: var(--type-small); color: var(--text-secondary); }
@@ -76,7 +96,8 @@
       .x-dl button { min-height: 48px; padding: 0 18px; border-radius: var(--r-pill); font: var(--type-body-strong); cursor: pointer; border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); flex: 1 1 auto; }
       .x-dl .x-primary { background: var(--fill-primary); color: var(--text-primary-on); border-color: transparent; }
       .x-dl button:disabled { opacity: 0.4; cursor: not-allowed; }
-      .x-dl button:not(:disabled):hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-dl button:not(:disabled):hover { box-shadow: inset 0 0 0 100px var(--hover-wash); border-color: var(--x-accent); }
+      .x-dl button:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
 
       .x-field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
       .x-field > legend, .x-label { font: var(--type-label); padding: 0; display: flex; justify-content: space-between; gap: 8px; width: 100%; }
@@ -87,7 +108,8 @@
       .x-seg label { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: var(--tap); padding: 4px 6px; border-radius: var(--r-s); font: var(--type-label); cursor: pointer; color: var(--text-secondary); }
       .x-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
       .x-seg label:has(input:checked) { background: var(--fill-primary); color: var(--text-primary-on); }
-      .x-seg label:has(input:focus-visible) { outline: 2px solid var(--fill-primary); outline-offset: 2px; }
+      .x-seg label:not(:has(input:checked)):hover { color: var(--x-accent); }
+      .x-seg label:has(input:focus-visible) { outline: 2px solid var(--x-accent); outline-offset: 2px; }
 
       .x-num { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
       .x-num input { width: 120px; min-height: var(--tap); padding: 0 12px; border-radius: var(--r-s); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); font: var(--type-body-strong); text-align: center; direction: ltr; }
@@ -98,6 +120,8 @@
 
       input[type="range"] { width: 100%; height: var(--tap); margin: 0; accent-color: var(--fill-primary); cursor: pointer; }
       input[type="range"]:disabled { opacity: 0.4; }
+      .x-num input:focus-visible, .x-check input:focus-visible, input[type="range"]:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+      .x-more summary:hover, .x-more summary:focus-visible { color: var(--x-accent); }
 
       .x-more { border-top: 1px solid var(--stroke-primary); padding-top: 4px; }
       .x-more summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); font: var(--type-label); cursor: pointer; list-style: none; }
@@ -109,15 +133,21 @@
       .x-err[hidden] { display: none; }
     </style>
     <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#141416" />
+    <meta name="theme-color" content="#1E1F22" />
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <meta name="description" content="تبدیل رایگان عکس و لوگو به فایل DXF (برای RDWorks) و SVG آماده برش و حکاکی لیزر — بدون ارسال عکس به سرور" />
   </head>
   <body>
     <div class="page" id="top">
-      <header class="x-head">
-        <h1>وکتورساز لیزر <span class="chip">نسخه آزمایشی</span></h1>
+      <header class="x-head x-banner">
+        <div class="x-media">
+          <img src="carbon-hero-lite-poster.jpg" alt="" width="960" height="540" aria-hidden="true" />
+          <video autoplay muted loop playsinline preload="metadata" width="960" height="540" aria-label="لوگوی کاربن که با لیزر کشیده می‌شود">
+            <source src="carbon-hero-lite.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <h1>وکتورساز لیزر <span class="x-beta">نسخه آزمایشی</span></h1>
         <p>عکس را بده، فایل آماده برش و حکاکی بگیر — همه‌چیز روی گوشی خودت پردازش می‌شود و عکس جایی ارسال نمی‌شود.</p>
       </header>
 
@@ -231,7 +261,7 @@
       </main>
 
       <footer class="foot">
-        <p>ساخته‌شده برای کارگاه‌های لیزر · کاربن، شیراز</p>
+        <p>ساخته‌شده برای کارگاه‌های لیزر · کاربن، شیراز · <a class="link" href="https://carbonlaser.github.io/" target="_blank" rel="noopener">سایت کاربن</a></p>
       </footer>
     </div>
     <script src="hark.js"></script>
@@ -294,7 +324,9 @@
           try { res = LaserCore.process(img.data, img.w, img.h, opts()); }
           catch (e) { $("busy").hidden = true; return; }
           last = res;
-          var svg = LaserCore.toSVG(res);
+          // Preview only: thicker, non-scaling red cut lines. Downloads call toSVG/toDXF again untouched.
+          var svg = LaserCore.toSVG(res).replace(/stroke="#FF0000" stroke-width="0\.1"/g,
+            'stroke="#FF0000" stroke-width="1.5" vector-effect="non-scaling-stroke"');
           if (svgUrl) URL.revokeObjectURL(svgUrl);
           svgUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
           $("out").src = svgUrl;
@@ -330,7 +362,7 @@
           x.beginPath(); x.arc(565, 210, 115, 0, Math.PI * 2); x.stroke();
           x.lineWidth = 30; x.strokeRect(50, 95, 230, 230);
           x.fillStyle = "#000";
-          x.font = "700 120px Vazirmatn, sans-serif";
+          x.font = '700 120px "B Yekan", Tahoma, sans-serif';
           x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl";
           x.fillText("لیزر", 165, 205);
           loadPixels(c, 720, 420);
@@ -402,7 +434,7 @@
         var started = false;
         function start() { if (!started) { started = true; if (isDemo) demo(); } }
         if (document.fonts && document.fonts.load) {
-          document.fonts.load('700 120px "Vazirmatn"', "لیزر").then(start, start);
+          document.fonts.load('48px "B Yekan"', "لیزر").then(start, start);
           setTimeout(start, 2500);
         } else start();
       })();
