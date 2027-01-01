@@ -175,6 +175,21 @@
       .x-form textarea { min-height: 84px; resize: vertical; }
       .x-form .x-form__go { grid-column: 1 / -1; justify-self: start; cursor: pointer; }
       @media (max-width: 599px) { .x-form { grid-template-columns: 1fr; padding: 18px; } }
+
+      .x-preview { grid-column: 1 / -1; display: grid; gap: 8px; }
+      .x-preview__board { position: relative; min-height: 120px; border-radius: var(--r-m); display: grid; place-items: center; padding: 20px; overflow: hidden; transition: background .3s; }
+      .x-preview__board[data-mat="wood"] { background: repeating-linear-gradient(95deg, rgb(0 0 0 / .04) 0 2px, transparent 2px 9px), linear-gradient(135deg, #D9B383, #C89B68 55%, #B98A57); }
+      .x-preview__board[data-mat="plexi"] { background: linear-gradient(135deg, rgb(255 255 255 / .55), rgb(210 230 240 / .35)); box-shadow: inset 0 0 0 1px rgb(120 150 170 / .35), inset 0 10px 24px rgb(255 255 255 / .6); }
+      .x-preview__board[data-mat="leather"] { background: radial-gradient(circle at 30% 20%, rgb(255 255 255 / .08), transparent 60%), linear-gradient(135deg, #7A4A2B, #5E3720); }
+      .x-preview__board[data-mat="paper"] { background: #F4EFE6; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+      .x-preview__text { font-size: clamp(28px, 8vw, 46px); line-height: 1.3; text-align: center; word-break: break-word; }
+      .x-preview__board[data-mat="wood"] .x-preview__text { color: #4A2C14; text-shadow: 0 1px 0 rgb(255 255 255 / .25), 0 -1px 1px rgb(0 0 0 / .35); }
+      .x-preview__board[data-mat="plexi"] .x-preview__text { color: rgb(255 255 255 / .9); text-shadow: 0 0 1px rgb(60 90 110 / .9), 0 1px 2px rgb(60 90 110 / .5); }
+      .x-preview__board[data-mat="leather"] .x-preview__text { color: #2E1A0E; text-shadow: 0 1px 0 rgb(255 255 255 / .12); }
+      .x-preview__board[data-mat="paper"] .x-preview__text { color: #1E1F22; }
+      .x-preview__fonts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: var(--size-small); color: var(--text-secondary); }
+      .x-preview__fonts button { font: inherit; cursor: pointer; border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-primary); border-radius: var(--r-pill); padding: 6px 14px; }
+      .x-preview__fonts button[aria-pressed="true"] { background: var(--x-accent); border-color: var(--x-accent); color: var(--x-charcoal); }
       .x-materials { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
       .x-materials .fineprint { margin-inline-start: 8px; }
       .x-gallery {
@@ -292,6 +307,23 @@
           </div>
         </section>
 
+
+        <section class="section x-gift" id="wedding" data-nav="مراسم و عروسی">
+          <div class="head">
+            <p class="x-en" lang="en">Weddings &amp; Events</p>
+            <h2>مراسم و عروسی، با اسم مهمان‌ها و عروس و داماد</h2>
+            <p class="head__sub">حکاکی لیزری برای عقد، عروسی، نامزدی و جشن‌ها؛ سفارش تعدادی با طرح یکدست.</p>
+          </div>
+          <div class="cards">
+            <div><h3>کارت اسم میز</h3><p>کارت چوبی یا پلکسی با اسم هر مهمان یا شماره میز.</p></div>
+            <div><h3>هدیه مهمان</h3><p>جاکلیدی یا آویز کوچک با اسم عروس و داماد و تاریخ مراسم.</p></div>
+            <div><h3>تابلو سفره عقد و خوشامد</h3><p>تابلو چوبی یا پلکسی با اسم زوج، تاریخ و متن خوشامد.</p></div>
+          </div>
+          <div class="x-gift__cta">
+            <a class="btn x-cta" href="https://wa.me/989374613099?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B1%D8%A7%D8%B3%D9%85/%D8%B9%D8%B1%D9%88%D8%B3%DB%8C%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D8%AF%D8%A7%D8%B1%D9%85.%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%3A%20%E2%80%A6%20%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF%20%D9%85%D9%87%D9%85%D8%A7%D9%86%E2%80%8C%D9%87%D8%A7%3A%20%E2%80%A6%20%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%20%D9%85%D8%B1%D8%A7%D8%B3%D9%85%3A%20%E2%80%A6%20%D8%A7%D8%B3%D9%85%E2%80%8C%D9%87%D8%A7%3A%20%E2%80%A6" target="_blank" rel="noopener">سفارش برای مراسم در واتساپ</a>
+          </div>
+        </section>
+
         <section class="section" id="order" data-nav="سفارش">
           <div class="head">
             <p class="x-en" lang="en">How to Order</p>
@@ -327,7 +359,7 @@
             <p class="x-form__hint">چند گزینه را پر کنید؛ پیام کامل سفارش در واتساپ ساخته می‌شود و فقط ارسال را می‌زنید.</p>
             <label>محصول
               <select name="product">
-                <option>تابلو چوبی</option><option>جاکلیدی و آویز</option><option>حک اسم روی هدیه</option><option>برش پلکسی</option><option>هدیه نوروزی یا سازمانی</option><option>طرح دیگر</option>
+                <option>تابلو چوبی</option><option>جاکلیدی و آویز</option><option>حک اسم روی هدیه</option><option>برش پلکسی</option><option>هدیه نوروزی یا سازمانی</option><option>مراسم و عروسی</option><option>طرح دیگر</option>
               </select></label>
             <label>جنس
               <select name="material">
@@ -339,6 +371,14 @@
               <input name="qty" inputmode="numeric" placeholder="مثلاً ۱ یا ۵۰" /></label>
             <label class="x-wide">متن یا اسمی که حک شود
               <input name="text" placeholder="مثلاً: سارا ۱۴۰۵" /></label>
+            <div class="x-preview" aria-live="polite">
+              <div class="x-preview__fonts"><span>پیش‌نمایش تقریبی · فونت:</span>
+                <button type="button" data-font="Markazi Text" aria-pressed="true" style="font-family:'Markazi Text',serif">کلاسیک</button>
+                <button type="button" data-font="Vazirmatn" aria-pressed="false" style="font-family:Vazirmatn,sans-serif">مدرن</button>
+              </div>
+              <div class="x-preview__board" data-mat="wood"><span class="x-preview__text" style="font-family:'Markazi Text',serif">اسم شما</span></div>
+            </div>
+
             <label>زمان لازم
               <input name="when" placeholder="مثلاً تا ۲۵ اسفند" /></label>
             <label>طرح یا عکس دارید؟
@@ -417,9 +457,35 @@
           if (v("text")) lines.push("متن حک: " + v("text"));
           if (v("when")) lines.push("زمان لازم: " + v("when"));
           lines.push("طرح: " + v("design"));
+          lines.push("فونت: " + (f.dataset.font === "Vazirmatn" ? "مدرن" : "کلاسیک"));
           if (v("notes")) lines.push("توضیحات: " + v("notes"));
           window.open("https://wa.me/989374613099?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
         });
+      })();
+
+      (function () {
+        var f = document.getElementById("preorder");
+        if (!f) return;
+        var board = f.querySelector(".x-preview__board"), out = f.querySelector(".x-preview__text");
+        var font = "Markazi Text";
+        var map = { "پلکسی": "plexi", "چرم": "leather", "مقوا و کاغذ": "paper" };
+        function draw() {
+          f.dataset.font = font;
+          out.textContent = f.elements.text.value.trim() || "اسم شما";
+          board.setAttribute("data-mat", map[f.elements.material.value] || "wood");
+          out.style.fontFamily = font === "Vazirmatn" ? "Vazirmatn, sans-serif" : "'Markazi Text', serif";
+          out.style.fontWeight = font === "Vazirmatn" ? "600" : "700";
+        }
+        f.elements.text.addEventListener("input", draw);
+        f.elements.material.addEventListener("change", draw);
+        f.querySelectorAll(".x-preview__fonts button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            font = b.getAttribute("data-font");
+            f.querySelectorAll(".x-preview__fonts button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+            draw();
+          });
+        });
+        draw();
       })();
     </script>
   </body>
